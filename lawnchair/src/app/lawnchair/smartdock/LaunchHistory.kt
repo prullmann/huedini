@@ -54,6 +54,18 @@ class LaunchHistory(context: Context) {
             .map { app -> LikelyApp(app, app in fresh) }
     }
 
+    /** How much each app is used, whatever the time of day. It changes slowly, so apps stay where people look for them. */
+    @Synchronized
+    fun usage(now: Long = System.currentTimeMillis()): Map<String, Double> {
+        load()
+        val result = HashMap<String, Double>()
+        for (launch in launches) {
+            val ageDays = (now - launch.time).coerceAtLeast(0) / DAY.toDouble()
+            result.merge(launch.key, 0.5.pow(ageDays / 30), Double::plus)
+        }
+        return result
+    }
+
     /** Every launch counts, more so when recent, around this time of day, or on this weekday. */
     private fun scores(now: Long): Map<String, Double> {
         val calendar = Calendar.getInstance().apply { timeInMillis = now }

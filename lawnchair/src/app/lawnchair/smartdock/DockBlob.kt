@@ -100,6 +100,12 @@ class DockBlob {
                 fill.color = swatch
                 fill.alpha = alpha
                 canvas.drawCircle(x, y, radius, fill)
+                sections[i].secondSwatch?.let {
+                    arc.set(x - radius, y - radius, x + radius, y + radius)
+                    fill.color = it
+                    fill.alpha = alpha
+                    canvas.drawArc(arc, -45f, 180f, true, fill)
+                }
             } else {
                 arc.set(x - radius, y - radius, x + radius, y + radius)
                 for (j in WHEEL.indices) {

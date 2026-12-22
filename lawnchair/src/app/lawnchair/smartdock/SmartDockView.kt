@@ -17,6 +17,7 @@ import android.text.TextUtils
 import android.view.Choreographer
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
+import android.view.VelocityTracker
 import android.view.View
 import android.view.ViewConfiguration
 import android.view.ViewTreeObserver
@@ -44,6 +45,7 @@ import com.android.launcher3.touch.ItemClickHandler
 import com.android.launcher3.util.OnboardingPrefs
 import kotlin.math.abs
 import kotlin.math.ceil
+import kotlin.math.exp
 import kotlin.math.floor
 import kotlin.math.hypot
 import kotlin.math.min
@@ -83,6 +85,14 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
         var stillY = Float.NaN
         var moved = false
 
+        /** Where the finger is now. */
+        var nowX = x
+        var nowY = y
+
+        /** The finger pulls the list of apps. */
+        var scrolling = false
+        var scrollFrom = 0f
+
         /** The finger has left the buttons upwards. */
         var up = false
 
@@ -116,6 +126,14 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
     private var buttons = emptyList<DockButton>()
     private var cells = emptyList<Cell>()
     private var insets = Rect()
+
+    // The list of apps grows upwards from [listBottom]. Pulling it down brings back what ran off at [listTop].
+    private var listTop = 0f
+    private var listBottom = 0f
+    private var scroll = 0f
+    private var scrollMax = 0f
+    private var fling = 0f
+    private var velocity: VelocityTracker? = null
 
     private var mode = HOME
     private var drawnMode = HOME
@@ -273,7 +291,7 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
         // A full rebuild that is still running brings the likely apps along.
         if (indexJob?.isActive == true || index.apps.isEmpty()) return
         val current = index
-        rebuild { current.withLikely(history.likelyApps(launcher.applicationContext, current.apps)) }
+        rebuild { current.ranked(launcher.applicationContext, history) }
     }
 
     /** Closes the letters, colors or categories. Returns whether there was anything to close. */
@@ -325,21 +343,25 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
     private fun layoutContent() {
         hot = -1
         grow.snapTo(0f)
+        scroll = 0f
+        scrollMax = 0f
+        fling = 0f
         if (isOpen) {
             val section = sections(mode).getOrNull(selected)
             cells = if (section == null) {
                 emptyList()
             } else {
-                val top = geometry.top + if (mode == DockGeometry.LETTERS) 124f else 100f
-                val bottom = geometry.panelTop(mode) - if (mode == DockGeometry.CATEGORIES) 14f else 54f
+                listTop = geometry.top + if (mode == DockGeometry.LETTERS) 124f else 100f
+                listBottom = geometry.panelTop(mode) - if (mode == DockGeometry.CATEGORIES) 14f else 54f
+                scrollMax = maxOf(0f, ceil(section.apps.size / COLUMNS.toFloat()) * PITCH - (listBottom - listTop))
                 val finger = geometry.itemX(mode, selected, sections(mode).size)
-                grid(section.apps.size, bottom, top, finger).mapIndexed { i, s -> Cell(section.apps[i], false, s.x, s.y, s.w, s.h, s.size) }
+                grid(section.apps.size, listBottom, finger).mapIndexed { i, s -> Cell(section.apps[i], false, s.x, s.y, s.w, s.h, s.size) }
             }
         } else {
             fittingRows = rowsThatFit()
             val rows = min(rowsWanted, fittingRows)
-            val apps = index.likely.take(rows * 5)
-            cells = grid(apps.size, geometry.homeBottom, 0f, null).mapIndexed { i, s ->
+            val apps = index.likely.take(rows * COLUMNS)
+            cells = grid(apps.size, geometry.homeBottom, null).mapIndexed { i, s ->
                 Cell(apps[i].app, apps[i].isNew, s.x, s.y, s.w, s.h, s.size)
             }
             lineY = geometry.homeBottom - rows * PITCH - 14f
@@ -348,27 +370,62 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
     }
 
     /** Rows fill from the bottom. With a [finger], the first app of a row sits in the column nearest to it. */
-    private fun grid(count: Int, bottom: Float, top: Float, finger: Float?): List<Slot> {
-        val usable = geometry.width - 14f
-        var size = 56f
-        var columns = 5
-        var pitch = PITCH
-        while (ceil(count / columns.toFloat()) * pitch > bottom - top && size > 32f) {
-            size -= 2f
-            pitch = size + 36f
-            columns = maxOf(5, floor(usable / (size + 17f)).toInt())
-        }
-        val cellWidth = usable / columns
-        val order = (0 until columns).toList().let { all ->
+    private fun grid(count: Int, bottom: Float, finger: Float?): List<Slot> {
+        val cellWidth = (geometry.width - 14f) / COLUMNS
+        val order = (0 until COLUMNS).toList().let { all ->
             if (finger == null) {
                 all
             } else {
-                val near = floor((finger - 7f) / cellWidth).toInt().coerceIn(0, columns - 1)
+                val near = floor((finger - 7f) / cellWidth).toInt().coerceIn(0, COLUMNS - 1)
                 all.sortedWith(compareBy({ abs(it - near) }, { it }))
             }
         }
         return List(count) { i ->
-            Slot(7f + cellWidth * (order[i % columns] + 0.5f), bottom - (i / columns + 0.5f) * pitch, cellWidth, pitch, size)
+            Slot(7f + cellWidth * (order[i % COLUMNS] + 0.5f), bottom - (i / COLUMNS + 0.5f) * PITCH, cellWidth, PITCH, ICON_SIZE)
+        }
+    }
+
+    /** How visible a cell is. Rows fade where they run off under the title or down to the dock. */
+    private fun visibility(cell: Cell): Float {
+        if (!isOpen || scrollMax == 0f) return 1f
+        val top = cell.y - cell.h / 2 + scroll
+        val above = (top - listTop + FADE) / FADE
+        val below = 1 - (top + cell.h - listBottom) / FADE
+        return min(above, below).coerceIn(0f, 1f)
+    }
+
+    private fun scrollTo(to: Float): Boolean {
+        val next = to.coerceIn(0f, scrollMax)
+        if (next == scroll) return false
+        scroll = next
+        invalidate()
+        return true
+    }
+
+    /** Lets the list coast after a pull, and moves it while a dragging finger is at its upper or lower end. */
+    private fun stepScroll(dt: Float): Boolean {
+        if (scrollMax == 0f) return false
+        if (fling != 0f) {
+            if (!scrollTo(scroll + fling * dt)) fling = 0f
+            fling *= exp(-3.2f * dt)
+            if (abs(fling) < 12f) fling = 0f
+            return fling != 0f
+        }
+        val speed = edgeSpeed()
+        if (speed == 0f || !scrollTo(scroll + speed * dt)) return false
+        touch?.let { setHot(cellAt(it.nowX, it.nowY)) }
+        return true
+    }
+
+    private fun edgeSpeed(): Float {
+        val t = touch ?: return 0f
+        if (!isOpen || selected < 0 || (t.from != From.DOCK && t.from != From.PANEL) || t.nowY >= geometry.panelTop(mode) - 6f) return 0f
+        val up = (listTop + EDGE - t.nowY) / EDGE
+        val down = (t.nowY - listBottom + EDGE / 2) / EDGE
+        return when {
+            up > 0f && scroll < scrollMax -> EDGE_SPEED * up.coerceAtMost(1.5f)
+            down > 0f && scroll > 0f -> -EDGE_SPEED * down.coerceAtMost(1f)
+            else -> 0f
         }
     }
 
@@ -396,6 +453,7 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
             dim.snapTo(dim.target)
             grow.snapTo(grow.target)
         }
+        moving = stepScroll(dt) || moving
         if (mode == HOME && !moving) drawnMode = HOME
         launcher.workspace?.alpha = 1f - dim.value.coerceIn(0f, 1f)
         invalidate()
@@ -440,9 +498,10 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
         }
         text.textSize = when {
             mode == DockGeometry.LETTERS -> 72f
-            section.label.length > 12 -> 38f
             else -> 46f
         }
+        val room = geometry.width - 48f
+        text.measureText(section.label).let { if (it > room) text.textSize *= room / it }
         val baseline = top + text.textSize * 0.78f
         canvas.drawText(section.label, 24f, baseline, text)
         text.textSize = 16f
@@ -553,11 +612,19 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
         canvas.drawText(label, center, lineY + 4.6f, text)
     }
 
+    /** The proxy only says where an app opens from. Closing an app makes it visible again, so it is never drawn. */
+    override fun drawChild(canvas: Canvas, child: View, drawingTime: Long) = child !== proxy && super.drawChild(canvas, child, drawingTime)
+
     private fun drawCells(canvas: Canvas, visible: Float) {
         if (visible <= 0f) return
-        val alpha = (255 * visible).toInt()
-        for (i in cells.indices) if (i != hot) drawCell(canvas, cells[i], alpha, 0f)
-        cells.getOrNull(hot)?.let { drawCell(canvas, it, alpha, grow.value) }
+        canvas.withSave {
+            if (isOpen) translate(0f, scroll)
+            for (i in cells.indices) {
+                val alpha = (255 * visible * visibility(cells[i])).toInt()
+                if (i != hot && alpha > 0) drawCell(this, cells[i], alpha, 0f)
+            }
+            cells.getOrNull(hot)?.let { drawCell(this, it, (255 * visible).toInt(), grow.value) }
+        }
     }
 
     private fun drawCell(canvas: Canvas, cell: Cell, alpha: Int, highlight: Float) {
@@ -580,7 +647,7 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
                 translate(cell.x, iconTop + cell.size + 5f)
                 scale(1 / dp, 1 / dp)
                 translate(-label.width / 2f, 0f)
-                labelPaint.alpha = alpha
+                label.paint.alpha = alpha
                 label.draw(this)
             }
             drawBadge(this, cell, cell.x + cell.size / 2 - 6f, iconTop + 6f, alpha)
@@ -601,14 +668,24 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
     private fun labelOf(cell: Cell): StaticLayout {
         val width = ((cell.w - 4f) * dp).toInt()
         return labels.getOrPut(cell.app to width) {
+            // Words stay whole: a long one makes the name a little smaller, and only then loses its end.
             val title = cell.app.sortTitle
-            StaticLayout.Builder.obtain(title, 0, title.length, labelPaint, width)
+            val words = title.split(' ')
+            val widest = words.maxOf { labelPaint.measureText(it) }
+            val paint = if (widest <= width) labelPaint else smallLabel(width / widest)
+            val fitting = words.joinToString(" ") { TextUtils.ellipsize(it, paint, width.toFloat(), TextUtils.TruncateAt.END) }
+            StaticLayout.Builder.obtain(fitting, 0, fitting.length, paint, width)
                 .setAlignment(Layout.Alignment.ALIGN_CENTER)
                 .setMaxLines(2)
                 .setEllipsize(TextUtils.TruncateAt.END)
                 .setIncludePad(false)
                 .build()
         }
+    }
+
+    private fun smallLabel(scale: Float) = TextPaint(labelPaint).apply {
+        // A little less than needed, since rounding could still push the last letter to the next line.
+        textSize = labelPaint.textSize * (scale * 0.98f).coerceAtLeast(MIN_LABEL_SCALE)
     }
 
     // endregion
@@ -755,7 +832,10 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
         animateFrames()
     }
 
-    private fun cellAt(x: Float, y: Float) = cells.indexOfFirst { abs(x - it.x) <= it.w / 2 && abs(y - it.y) <= it.h / 2 }
+    private fun cellAt(x: Float, y: Float): Int {
+        val inList = if (isOpen) y - scroll else y
+        return cells.indexOfFirst { abs(x - it.x) <= it.w / 2 && abs(inList - it.y) <= it.h / 2 && visibility(it) > 0.35f }
+    }
 
     private fun buttonAt(x: Float) = buttons.firstOrNull { x >= it.x - 4f && x <= it.x + it.w + 4f }
 
@@ -804,6 +884,8 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
         }
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
+                velocity?.recycle()
+                velocity = null
                 if (!launcher.isInState(LauncherState.NORMAL) || !onDown(x, y)) return false
                 requestUnbufferedDispatch(event)
                 // On the home screen, swipes for notifications or the next page still belong to the launcher.
@@ -816,10 +898,14 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
                     startForwarding(event, it)
                 } else {
                     onMove(it, x, y)
+                    if (it.scrolling) (velocity ?: VelocityTracker.obtain().also { new -> velocity = new }).addMovement(event)
                 }
             }
 
-            MotionEvent.ACTION_UP -> touch?.let(::onUp)
+            MotionEvent.ACTION_UP -> touch?.let {
+                if (it.scrolling) velocity?.addMovement(event)
+                onUp(it)
+            }
 
             MotionEvent.ACTION_CANCEL -> cancelTouch()
         }
@@ -886,7 +972,15 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
             }
             return true
         }
-        if (cellAt(x, y) >= 0) {
+        if (fling != 0f) {
+            // This touch only stops the list.
+            fling = 0f
+            touch = Touch(x, y, From.BLANK).apply {
+                moved = true
+                scrolling = true
+                scrollFrom = scroll
+            }
+        } else if (cellAt(x, y) >= 0) {
             touch = Touch(x, y, From.APP)
             pressApp(x, y)
         } else {
@@ -957,6 +1051,18 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
         if (!t.moved && hypot(x - t.x, y - t.y) < 7f) return
         if (!t.moved) removeCallbacks(longPress)
         t.moved = true
+        t.nowX = x
+        t.nowY = y
+        if (isOpen && scrollMax > 0f && (t.from == From.APP || t.from == From.BLANK)) {
+            if (!t.scrolling) {
+                // Start from here, so that the list doesn't jump by the distance that told a pull from a tap.
+                t.scrolling = true
+                t.scrollFrom = scroll - (y - t.y)
+                setHot(-1)
+            }
+            scrollTo(t.scrollFrom + y - t.y)
+            return
+        }
         when (t.from) {
             From.GOOGLE, From.BLANK -> return
 
@@ -994,6 +1100,7 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
         } else if (isOpen) {
             t.up = true
             if (mode == DockGeometry.CATEGORIES) moveOverCategories(t, x, y, dx, rise) else moveOverSlider(t, x, y, dx, rise, distance)
+            if (scrollMax > 0f && edgeSpeed() != 0f) animateFrames()
         }
         if (distance > 14f) {
             t.refX = x - dx * 14f / distance
@@ -1066,11 +1173,19 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
             }
 
             From.BLANK -> {
-                if (!t.moved) goHome()
+                if (t.scrolling) {
+                    startFling()
+                } else if (!t.moved) {
+                    goHome()
+                }
                 return
             }
 
             else -> Unit
+        }
+        if (t.scrolling) {
+            startFling()
+            return
         }
         val cell = cells.getOrNull(hot)
         if (cell != null) {
@@ -1080,6 +1195,16 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
             blob.bulgeX.target = geometry.itemX(mode, selected, sections(mode).size)
             animateFrames()
         }
+    }
+
+    private fun startFling() {
+        val tracker = velocity ?: return
+        tracker.computeCurrentVelocity(1000)
+        fling = (tracker.yVelocity / dp).coerceIn(-MAX_FLING, MAX_FLING)
+        tracker.recycle()
+        velocity = null
+        if (abs(fling) < 60f) fling = 0f
+        animateFrames()
     }
 
     // endregion
@@ -1105,7 +1230,7 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
     private fun placeProxy(cell: Cell) {
         val size = (cell.size * dp).roundToInt()
         val left = ((cell.x - cell.size / 2) * dp).roundToInt()
-        val top = ((cell.y - cell.h / 2) * dp).roundToInt()
+        val top = ((cell.y - cell.h / 2 + if (isOpen) scroll else 0f) * dp).roundToInt()
         proxy.setIconSizePx(size)
         proxy.reset()
         proxy.applyFromApplicationInfo(cell.app)
@@ -1139,7 +1264,17 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
 
     companion object {
         private const val HOME = -1
+        private const val COLUMNS = 5
+        private const val ICON_SIZE = 56f
         private const val PITCH = 92f
+        private const val MIN_LABEL_SCALE = 0.8f
+
+        /** Over what distance rows fade at the ends of the list, and how near to them a drag moves it, how fast. */
+        private const val FADE = 40f
+        private const val EDGE = 64f
+        private const val EDGE_SPEED = 480f
+        private const val MAX_FLING = 4000f
+
         private const val LINE_SPACE = 30f
         private const val HOME_BUTTON_WIDTH = 50f
         private const val BUTTON_COLOR = 0xFF26315C.toInt()
