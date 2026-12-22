@@ -27,6 +27,7 @@ import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
 import android.content.Context;
+import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Rect;
 import android.graphics.drawable.GradientDrawable;
@@ -118,6 +119,7 @@ public class Hotseat extends FrameLayout implements Insettable {
     private final int mPageIndicatorHeight;
 
     private final ActivityContext mActivity;
+    private final boolean mHotseatEnabled;
 
     PreferenceManager2 preferenceManager2;
     PreferenceManager preferenceManager;
@@ -139,6 +141,7 @@ public class Hotseat extends FrameLayout implements Insettable {
         HotseatMode hotseatMode = PreferenceCacheExtensionsKt.firstCached(preferenceManager2.getHotseatMode());
         var hotseatEnabled = PreferenceCacheExtensionsKt.firstCached(preferenceManager2.isHotseatEnabled());
 
+        mHotseatEnabled = hotseatEnabled;
         if (!hotseatEnabled) {
             hotseatMode = DisabledHotseat.INSTANCE;
         }
@@ -201,6 +204,21 @@ public class Hotseat extends FrameLayout implements Insettable {
         setUpBackground();
         setClipChildren(false);
         setClipToPadding(false);
+    }
+
+    public boolean isHotseatEnabled() {
+        return mHotseatEnabled;
+    }
+
+    /** Huedini: a disabled hotseat lies behind the smart dock, so it must not show or take touches. */
+    @Override
+    protected void dispatchDraw(Canvas canvas) {
+        if (mHotseatEnabled) super.dispatchDraw(canvas);
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent ev) {
+        return mHotseatEnabled && super.dispatchTouchEvent(ev);
     }
 
     private void setUpBackground() {

@@ -227,7 +227,8 @@ public class HotseatPredictionController implements DragController.DragListener,
     }
 
     private void fillGapsWithPrediction(boolean animate) {
-        if (mPauseFlags != 0) {
+        // Huedini: the smart dock shows the likely apps instead.
+        if (mPauseFlags != 0 || !mHotseat.isHotseatEnabled()) {
             return;
         }
 
