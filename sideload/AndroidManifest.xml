@@ -4,9 +4,9 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <!--
-    Test builds are installed from a downloaded file. Google Play Protect blocks such apps when they
-    declare a notification listener or an accessibility service, so test builds go without notification
-    dots and the gestures that need accessibility access.
+    GitHub releases and test builds are installed from a downloaded file. Google Play Protect blocks
+    such apps when they declare a notification listener or an accessibility service, so these builds go
+    without notification dots and the gestures that need accessibility access.
     See https://developers.google.com/android/play-protect/warning-dev-guidance
     -->
     <application>
