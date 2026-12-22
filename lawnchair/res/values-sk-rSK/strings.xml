@@ -461,7 +461,6 @@
     <string name="onboarding_major_upgrade_title">Zoznámte sa s Huedini</string>
     <string name="onboarding_major_upgrade_subtitle">Pozrieť, čo je nové</string>
     <string name="onboarding_welcome">Vitajte v Huedini!</string>
-    <string name="onboarding_swipe_up">Potiahnutím nahor otvoríte ponuku aplikácií</string>
     <!-- Smartspacer strings -->
     <string name="maximum_number_of_targets">Maximálny počet cieľov</string>
     <string name="open_smartspacer_settings">Otvoriť nastavenia Smartspacer</string>

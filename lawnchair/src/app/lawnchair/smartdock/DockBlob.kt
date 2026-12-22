@@ -166,6 +166,8 @@ class DockBlob {
         val b = max(t + 20f, by + (pb - by) * h)
         val corner = min(30f, (b - t) / 2)
         shape.rewind()
+        var lastX = 0f
+        var lastY = 0f
         for (i in 0..EDGE_STEPS) {
             val u = i / EDGE_STEPS.toFloat()
             // More points where the corners curve.
@@ -179,8 +181,12 @@ class DockBlob {
             val round = if (inset < corner) corner - sqrt(max(0f, corner * corner - (corner - inset) * (corner - inset))) else 0f
             val d = (x - bulgeX.value) / 33f
             val y = t + round - bulge.value * exp(-d * d)
-            if (i == 0) shape.moveTo(x, y) else shape.lineTo(x, y)
+            // Curves between the midpoints keep the outline round without needing more points.
+            if (i == 0) shape.moveTo(x, y) else shape.quadTo(lastX, lastY, (lastX + x) / 2, (lastY + y) / 2)
+            lastX = x
+            lastY = y
         }
+        shape.lineTo(lastX, lastY)
         val flare = 14f * h.coerceIn(0f, 1f)
         val rb = DockGeometry.BUTTON_HEIGHT / 2
         if (br + flare + corner < r) {
@@ -328,6 +334,5 @@ class DockGeometry {
 
         /** What the dock and the search bar take from the home screen, without the navigation bar. */
         const val RESERVED_DP = BOTTOM_GAP + BUTTON_HEIGHT + 10f + BUTTON_HEIGHT + 10f
-
     }
 }

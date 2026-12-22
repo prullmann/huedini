@@ -98,7 +98,7 @@ class OnboardingProvider(context: Context) :
                         id = "onboarding-swipe-action",
                         icon = null,
                         title = context.getString(R.string.onboarding_welcome),
-                        subtitle = context.getString(R.string.onboarding_swipe_up),
+                        subtitle = context.getString(R.string.smart_dock_tip),
                         pendingIntent = null,
                     ),
                     score = SmartspaceScores.SCORE_ONBOARDING,

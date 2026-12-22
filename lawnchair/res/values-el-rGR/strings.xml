@@ -449,7 +449,6 @@
     <string name="onboarding_major_upgrade_title">Γνωρίστε τον νέο εκκινητή Huedini</string>
     <string name="onboarding_major_upgrade_subtitle">Δείτε τι νέο υπάρχει</string>
     <string name="onboarding_welcome">Καλώς ήρθατε στον εκκινητή Huedini!</string>
-    <string name="onboarding_swipe_up">Σύρετε προς τα πάνω για να ανοίξετε το συρτάρι εφαρμογών</string>
     <!-- Smartspacer strings -->
     <string name="maximum_number_of_targets">Μέγιστος αριθμός στόχων</string>
     <string name="open_smartspacer_settings">Άνοιγμα ρυθμίσεων του Smartspacer</string>

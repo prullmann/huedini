@@ -449,7 +449,6 @@
     <string name="onboarding_major_upgrade_title">Yeni Huedini ile tanışın</string>
     <string name="onboarding_major_upgrade_subtitle">Nelerin yeni olduğunu görün</string>
     <string name="onboarding_welcome">Huedini\'e Hoş Geldiniz!</string>
-    <string name="onboarding_swipe_up">Uygulama çekmecesini açmak için yukarı kaydırın</string>
     <!-- Smartspacer strings -->
     <string name="maximum_number_of_targets">Maksimum hedef sayısı</string>
     <string name="open_smartspacer_settings">Smartspacer ayarlarını aç</string>

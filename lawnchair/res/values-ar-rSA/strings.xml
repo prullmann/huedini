@@ -473,7 +473,6 @@
     <string name="onboarding_major_upgrade_title">تعرّف على Huedini الجديد</string>
     <string name="onboarding_major_upgrade_subtitle">اطلع على الجديد</string>
     <string name="onboarding_welcome">مرحبًا بك في Huedini!</string>
-    <string name="onboarding_swipe_up">اسحب للأعلى لفتح درج التطبيقات</string>
     <!-- Smartspacer strings -->
     <string name="maximum_number_of_targets">الحد الأقصى لعدد الأهداف</string>
     <string name="open_smartspacer_settings">فتح إعدادات Smartspacer</string>
