@@ -1148,6 +1148,8 @@
     <string name="smart_dock_kind_phone">Phone</string>
     <string name="smart_dock_kind_other">Other</string>
     <string name="smart_dock_tip">Slide from a button below to any app</string>
+    <string name="smart_dock_pin">Pin to home</string>
+    <string name="smart_dock_unpin">Unpin from home</string>
     <string name="smart_dock_letters">A–Z</string>
     <string name="smart_dock_colors">Color</string>
     <string name="smart_dock_categories">Category</string>

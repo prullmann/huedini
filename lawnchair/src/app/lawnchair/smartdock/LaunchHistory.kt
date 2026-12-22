@@ -16,7 +16,7 @@ import kotlin.math.exp
 import kotlin.math.min
 import kotlin.math.pow
 
-class LikelyApp(val app: AppInfo, val isNew: Boolean)
+class LikelyApp(val app: AppInfo, val isNew: Boolean, val isPinned: Boolean)
 
 /**
  * Remembers when apps were opened, on this device only, to guess which ones come next.
@@ -29,6 +29,7 @@ class LaunchHistory(context: Context) {
 
     private val file = File(context.filesDir, "smart_dock_launches")
     private val launches = ArrayList<Launch>()
+    val pinned = PinnedApps(context)
     private val usageAccess = UsageAccess(context.applicationContext)
     private val state = context.getSharedPreferences("smart_dock_usage", Context.MODE_PRIVATE)
 
@@ -114,10 +115,13 @@ class LaunchHistory(context: Context) {
         // New apps keep a fixed place in the first two rows, without pushing out the clear favorites.
         val head = used.take(NEW_APPS_AT) + fresh.take(MAX_NEW) + used.drop(NEW_APPS_AT)
         val before = apps.filter { keyOf(it) in longTerm }.sortedByDescending { longTerm.getValue(keyOf(it)) }
-        return (head + before + usualApps(context, apps) + apps)
+        val pins = pinned.keys
+        val byKey = apps.associateBy { keyOf(it) }
+        // Pinned apps come first and keep their order, so each one stays in its place.
+        return (pins.mapNotNull { byKey[it] } + head + before + usualApps(context, apps) + apps)
             .distinctBy { keyOf(it) }
             .take(MAX_LIKELY)
-            .map { app -> LikelyApp(app, app in fresh) }
+            .map { app -> LikelyApp(app, app in fresh, keyOf(app) in pins) }
     }
 
     /** How much each app is used, whatever the time of day. It changes slowly, so apps stay where people look for them. */
