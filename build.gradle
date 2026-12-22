@@ -132,17 +132,17 @@ final def buildCommit = providers.exec {
 final def ciBuild = System.getenv("CI") == "true"
 final def ciRef = System.getenv("GITHUB_REF") ?: ""
 final def ciRunNumber = System.getenv("GITHUB_RUN_NUMBER") ?: ""
-final def isReleaseBuild = ciBuild
+// Pass -PhuediniRelease to build a published release outside CI.
+final def isReleaseBuild = providers.gradleProperty("huediniRelease").present || ciBuild
         && (ciRef.endsWith("-alpha")
         || ciRef.endsWith("-beta")
         || ciRef.endsWith("-rc")
         || ciRef.endsWith("-stable"))
 final def devReleaseName = ciBuild ? "Dev.(#${ciRunNumber})" : "Dev.(${buildCommit})"
 
-final def version = "16"
-final def releaseName = "Beta 1"
-final def versionDisplayName = "${version}.${isReleaseBuild ? releaseName : devReleaseName}"
-final def majorVersion = versionDisplayName.split("\\.")[0]
+final def version = "0.1.0"
+final def versionDisplayName = isReleaseBuild ? version : "${version}.${devReleaseName}"
+final def majorVersion = version.split("\\.").take(2).join(".")
 
 final def quickstepMinSdk = "35"
 final def quickstepMaxSdk = "37"
@@ -151,8 +151,8 @@ android {
     namespace "com.android.launcher3"
     defaultConfig {
         /*
-         * Lawnchair Launcher 16.0 Beta 1.0
-         * see https://docs.lawnchair.app/developers/standards/development-workflow#versioning-scheme
+         * Based on Lawnchair Launcher 16.0 Beta 1.0, whose version code Huedini started from.
+         * Raise it with every Huedini release: Android refuses updates with a lower code.
          */
         versionCode 16_00_02_01_00
         versionName "${versionDisplayName}"
@@ -322,12 +322,10 @@ android {
         }
 
         // Only the full variant ranks above the manifests whose entries this one removes.
-        lawnWithQuickstepNightlyDebug {
-            manifest.srcFile "nightly/AndroidManifest.xml"
-        }
-
-        lawnWithQuickstepNightlyRelease {
-            manifest.srcFile "nightly/AndroidManifest.xml"
+        ["GithubDebug", "GithubRelease", "NightlyDebug", "NightlyRelease"].each {
+            "lawnWithQuickstep$it" {
+                manifest.srcFile "sideload/AndroidManifest.xml"
+            }
         }
 
         lawnWithQuickstepGithub {

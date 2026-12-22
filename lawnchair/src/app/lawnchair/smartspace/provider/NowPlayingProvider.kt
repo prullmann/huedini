@@ -26,7 +26,7 @@ class NowPlayingProvider(context: Context) :
         { smartspaceNowPlaying },
     ) {
 
-    /** Test builds leave out the notification listener. Without it, asking for access could never succeed. */
+    /** Downloadable builds leave out the notification listener. Without it, asking for access could never succeed. */
     override val isAvailable = runCatching {
         context.packageManager.getServiceInfo(ComponentName(context, NotificationListener::class.java), 0)
     }.isSuccess

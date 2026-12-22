@@ -4,7 +4,15 @@ An Android launcher for finding and opening apps fast: by name, by color, by cat
 
 Huedini Launcher is an independent fork of [Lawnchair](https://github.com/LawnchairLauncher/lawnchair) (branch `16-dev`), which is based on Launcher3 from Android 16. It is not affiliated with or endorsed by the Lawnchair team. Please report problems with Huedini [here](https://github.com/prullmann/huedini/issues), not to Lawnchair.
 
-Status: early development, no release yet.
+Status: early development. The first release, 0.1.0, is out.
+
+## Install
+
+Download the APK from the [latest release](https://github.com/prullmann/huedini/releases/latest) and open it on your phone (Android 8 or newer). Then choose Huedini as your home app.
+
+Android may ask you to allow installs from your browser or file manager. For the best suggestions, give Huedini usage access in Android's settings: this stays on your phone.
+
+Notification dots and gestures that need accessibility access are left out of the downloadable app, because Google Play Protect blocks downloaded apps that ask for them.
 
 ## Screenshots
 
