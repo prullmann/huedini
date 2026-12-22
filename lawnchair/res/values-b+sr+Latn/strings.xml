@@ -455,7 +455,6 @@
     <string name="onboarding_major_upgrade_title">Meet the new Huedini</string>
     <string name="onboarding_major_upgrade_subtitle">See what\'s new</string>
     <string name="onboarding_welcome">Welcome to Huedini!</string>
-    <string name="onboarding_swipe_up">Swipe up to open the app drawer</string>
     <!-- Smartspacer strings -->
     <string name="maximum_number_of_targets">Maksimalan broj ciljeva</string>
     <string name="open_smartspacer_settings">Otvori podešavanja Smartspacera</string>

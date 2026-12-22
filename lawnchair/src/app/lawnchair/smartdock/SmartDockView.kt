@@ -32,6 +32,7 @@ import app.lawnchair.qsb.providers.Google
 import com.android.launcher3.BubbleTextView
 import com.android.launcher3.CellLayout
 import com.android.launcher3.Insettable
+import com.android.launcher3.LauncherPrefs
 import com.android.launcher3.LauncherState
 import com.android.launcher3.R
 import com.android.launcher3.allapps.AllAppsStore
@@ -40,6 +41,7 @@ import com.android.launcher3.pm.UserCache
 import com.android.launcher3.popup.PopupContainerWithArrow
 import com.android.launcher3.statemanager.StateManager
 import com.android.launcher3.touch.ItemClickHandler
+import com.android.launcher3.util.OnboardingPrefs
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -1087,6 +1089,8 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
         setHot(-1)
         placeProxy(cell)
         history.record(cell.app)
+        // The welcome tip explains the drag, so it can go once an app was found that way.
+        if (isOpen) LauncherPrefs.get(launcher).put(OnboardingPrefs.HOME_BOUNCE_SEEN, true)
         ItemClickHandler.INSTANCE.onClick(proxy)
     }
 

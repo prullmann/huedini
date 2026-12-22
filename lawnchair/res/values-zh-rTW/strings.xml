@@ -443,7 +443,6 @@
     <string name="onboarding_major_upgrade_title">認識全新的 Huedini</string>
     <string name="onboarding_major_upgrade_subtitle">查看新功能</string>
     <string name="onboarding_welcome">歡迎使用 Huedini！</string>
-    <string name="onboarding_swipe_up">向上滑動開啟應用抽屜</string>
     <!-- Smartspacer strings -->
     <string name="maximum_number_of_targets">目標數量上限</string>
     <string name="open_smartspacer_settings">開啟 Smartspacer 設定</string>

@@ -461,7 +461,6 @@
     <string name="onboarding_major_upgrade_title">Встречайте новый Huedini</string>
     <string name="onboarding_major_upgrade_subtitle">Что нового?</string>
     <string name="onboarding_welcome">Добро пожаловать в Huedini!</string>
-    <string name="onboarding_swipe_up">Смахните вверх, чтобы открыть Меню приложений</string>
     <!-- Smartspacer strings -->
     <string name="maximum_number_of_targets">Макс. кол-во целей</string>
     <string name="open_smartspacer_settings">Открыть настройки Smartspacer</string>

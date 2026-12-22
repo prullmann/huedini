@@ -443,7 +443,6 @@
     <string name="onboarding_major_upgrade_title">새 Huedini를 만나세요</string>
     <string name="onboarding_major_upgrade_subtitle">새 기능 보기</string>
     <string name="onboarding_welcome">Huedini에 오신것을 환영합니다!</string>
-    <string name="onboarding_swipe_up">위로 밀어서 앱서랍 열기</string>
     <!-- Smartspacer strings -->
     <string name="maximum_number_of_targets">최대 타겟 수</string>
     <string name="open_smartspacer_settings">Smartspacer 설정 열기</string>

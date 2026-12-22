@@ -449,7 +449,6 @@
     <string name="onboarding_major_upgrade_title">Tutvu uue Huediniiga</string>
     <string name="onboarding_major_upgrade_subtitle">Vaata, mis on uut</string>
     <string name="onboarding_welcome">Tere tulemast Huedinii kasutajaks!</string>
-    <string name="onboarding_swipe_up">Rakendusesahtli avamiseks libista üles</string>
     <!-- Smartspacer strings -->
     <string name="maximum_number_of_targets">Maksimaalne sihtmärkide arv</string>
     <string name="open_smartspacer_settings">Avage rakenduse Smartspacer seaded</string>

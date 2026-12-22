@@ -556,7 +556,6 @@
     <string name="onboarding_major_upgrade_subtitle">See what\'s new</string>
 
     <string name="onboarding_welcome">Welcome to Huedini!</string>
-    <string name="onboarding_swipe_up">Swipe up to open the app drawer</string>
 
     <!-- Smartspacer strings -->
     <string name="maximum_number_of_targets">Maximum number of targets</string>
@@ -1144,6 +1143,7 @@
     <string name="smart_dock_kind_home">Home</string>
     <string name="smart_dock_kind_tools">Tools</string>
     <string name="smart_dock_kind_work">Work</string>
+    <string name="smart_dock_tip">Slide from a button below to any app</string>
     <string name="smart_dock_letters">A–Z</string>
     <string name="smart_dock_colors">Color</string>
     <string name="smart_dock_categories">Category</string>

@@ -449,7 +449,6 @@
     <string name="onboarding_major_upgrade_title">Lerne den neuen Huedini kennen</string>
     <string name="onboarding_major_upgrade_subtitle">Das gibt’s Neues</string>
     <string name="onboarding_welcome">Willkommen bei Huedini!</string>
-    <string name="onboarding_swipe_up">Wische nach oben, um die App-Übersicht zu öffnen</string>
     <!-- Smartspacer strings -->
     <string name="maximum_number_of_targets">Maximale Anzahl von Zielen</string>
     <string name="open_smartspacer_settings">Smartspacer Einstellungen öffnen</string>
