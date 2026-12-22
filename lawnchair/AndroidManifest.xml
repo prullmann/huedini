@@ -83,7 +83,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data android:scheme="lawnchair" android:host="settings" android:pathPrefix="/" />
+                <data android:scheme="huedini" android:host="settings" android:pathPrefix="/" />
             </intent-filter>
         </activity>
 
@@ -149,7 +149,7 @@
         <service
             android:name="app.lawnchair.LawnchairAccessibilityService"
             android:exported="false"
-            android:label="@string/derived_app_name"
+            android:label="@string/short_app_name"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />
