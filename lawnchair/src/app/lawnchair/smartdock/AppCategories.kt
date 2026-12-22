@@ -2,9 +2,9 @@ package app.lawnchair.smartdock
 
 import android.content.Context
 import android.content.pm.ApplicationInfo
+import android.content.pm.PackageManager
 import android.util.Log
 import androidx.annotation.StringRes
-import app.lawnchair.flowerpot.Flowerpot
 import com.android.launcher3.R
 import com.android.launcher3.model.data.AppInfo
 import java.util.Locale
@@ -14,123 +14,119 @@ import kotlin.math.roundToInt
 enum class AppKind(@StringRes val label: Int, val glyph: String) {
     CHAT(R.string.smart_dock_kind_chat, Glyphs.MESSAGE),
     SOCIAL(R.string.smart_dock_kind_social, Glyphs.PEOPLE),
-    PHOTO(R.string.smart_dock_kind_photo, Glyphs.PLAY),
+    PHOTO(R.string.smart_dock_kind_photo, Glyphs.IMAGE),
     VIDEO(R.string.smart_dock_kind_video, Glyphs.PLAY),
     MUSIC(R.string.smart_dock_kind_music, Glyphs.MUSIC),
-    GAMES(R.string.smart_dock_kind_games, Glyphs.SHAPES),
-    READ(R.string.smart_dock_kind_read, Glyphs.SCHOOL),
+    GAMES(R.string.smart_dock_kind_games, Glyphs.GAMEPAD),
+    READ(R.string.smart_dock_kind_read, Glyphs.NEWSPAPER),
     LEARN(R.string.smart_dock_kind_learn, Glyphs.SCHOOL),
-    HEALTH(R.string.smart_dock_kind_health, Glyphs.SCHOOL),
-    TRAVEL(R.string.smart_dock_kind_travel, Glyphs.MAP),
-    FOOD(R.string.smart_dock_kind_food, Glyphs.CART),
+    HEALTH(R.string.smart_dock_kind_health, Glyphs.HEART),
+    FOOD(R.string.smart_dock_kind_food, Glyphs.FOOD),
     SHOP(R.string.smart_dock_kind_shop, Glyphs.CART),
     MONEY(R.string.smart_dock_kind_money, Glyphs.CASH),
-    HOME(R.string.smart_dock_kind_home, Glyphs.CASH),
-    TOOLS(R.string.smart_dock_kind_tools, Glyphs.WRENCH),
+    HOME(R.string.smart_dock_kind_home, Glyphs.HOUSE),
+    TRAVEL(R.string.smart_dock_kind_travel, Glyphs.AIRPLANE),
+    TRANSIT(R.string.smart_dock_kind_transit, Glyphs.TRAIN),
+    WEATHER(R.string.smart_dock_kind_weather, Glyphs.CLOUD),
     WORK(R.string.smart_dock_kind_work, Glyphs.BRIEFCASE),
+    FILES(R.string.smart_dock_kind_files, Glyphs.FOLDER),
+    INTERNET(R.string.smart_dock_kind_internet, Glyphs.WEB),
+    PHONE(R.string.smart_dock_kind_phone, Glyphs.CELLPHONE),
+    TOOLS(R.string.smart_dock_kind_tools, Glyphs.WRENCH),
+    OTHER(R.string.smart_dock_kind_other, Glyphs.DOTS),
 }
 
-/** Sorts apps into kinds, then cuts the row of kinds into groups of about the same size. */
+/**
+ * Sorts apps into kinds, then joins neighbouring kinds into groups of about the same size.
+ *
+ * A kind is never split, so no two groups have the same name. A big group scrolls instead.
+ */
 object AppCategories {
     private const val TAG = "AppCategories"
     private const val IDEAL_SIZE = 9
     private const val MAX_GROUPS = 10
 
-    /** The specific store categories come first: many apps are also listed under a vague one. */
-    private val potKinds = linkedMapOf(
-        "WEATHER" to AppKind.TRAVEL,
-        "DATING" to AppKind.SOCIAL,
-        "COMICS" to AppKind.READ,
-        "SPORTS" to AppKind.HEALTH,
-        "MEDICAL" to AppKind.HEALTH,
-        "HEALTH_AND_FITNESS" to AppKind.HEALTH,
-        "FINANCE" to AppKind.MONEY,
-        "FOOD_AND_DRINK" to AppKind.FOOD,
-        "GAME" to AppKind.GAMES,
-        "MAPS_AND_NAVIGATION" to AppKind.TRAVEL,
-        "AUTO_AND_VEHICLES" to AppKind.TRAVEL,
-        "HOUSE_AND_HOME" to AppKind.HOME,
-        "PARENTING" to AppKind.HOME,
-        "BEAUTY" to AppKind.SHOP,
-        "SHOPPING" to AppKind.SHOP,
-        "MUSIC" to AppKind.MUSIC,
-        "SOCIAL" to AppKind.SOCIAL,
-        "COMMUNICATION" to AppKind.CHAT,
-        "PHOTOGRAPHY" to AppKind.PHOTO,
-        "ART_AND_DESIGN" to AppKind.PHOTO,
-        "NEWS" to AppKind.READ,
-        "BOOKS_AND_REFERENCE" to AppKind.READ,
-        "EDUCATION" to AppKind.LEARN,
-        "VIDEO" to AppKind.VIDEO,
-        "BUSINESS" to AppKind.WORK,
-        "PRODUCTIVITY" to AppKind.WORK,
-        "ENTERTAINMENT" to AppKind.VIDEO,
-        "EVENTS" to AppKind.SOCIAL,
-        "LIFESTYLE" to AppKind.HOME,
-        "PERSONALIZATION" to AppKind.TOOLS,
-        "LIBRARIES_AND_DEMO" to AppKind.TOOLS,
-        "TOOLS" to AppKind.TOOLS,
+    /** Store categories that say enough about an app. */
+    private val clearCategories = mapOf(
+        "Art & Design" to AppKind.PHOTO,
+        "Auto & Vehicles" to AppKind.TRANSIT,
+        "Beauty" to AppKind.SHOP,
+        "Books & Reference" to AppKind.READ,
+        "Comics" to AppKind.READ,
+        "Dating" to AppKind.SOCIAL,
+        "Education" to AppKind.LEARN,
+        "Events" to AppKind.SOCIAL,
+        "Finance" to AppKind.MONEY,
+        "Food & Drink" to AppKind.FOOD,
+        "Game" to AppKind.GAMES,
+        "Health & Fitness" to AppKind.HEALTH,
+        "House & Home" to AppKind.HOME,
+        "Maps & Navigation" to AppKind.TRANSIT,
+        "Medical" to AppKind.HEALTH,
+        "Music & Audio" to AppKind.MUSIC,
+        "News & Magazines" to AppKind.READ,
+        "Parenting" to AppKind.HOME,
+        "Personalization" to AppKind.PHONE,
+        "Photography" to AppKind.PHOTO,
+        "Shopping" to AppKind.SHOP,
+        "Social" to AppKind.SOCIAL,
+        "Sports" to AppKind.HEALTH,
+        "Travel & Local" to AppKind.TRAVEL,
+        "Video Players & Editors" to AppKind.VIDEO,
+        "Weather" to AppKind.WEATHER,
+    )
+
+    /** Store categories that hold a bit of everything. The name of the app counts more. */
+    private val vagueCategories = mapOf(
+        "Business" to AppKind.WORK,
+        "Communication" to AppKind.CHAT,
+        "Entertainment" to AppKind.VIDEO,
+        "Libraries & Demo" to AppKind.TOOLS,
+        "Lifestyle" to AppKind.HOME,
+        "Productivity" to AppKind.WORK,
+        "Tools" to AppKind.TOOLS,
     )
 
     fun group(context: Context, apps: List<AppInfo>): List<DockSection> {
         val kinds = kindsOf(context, apps)
-        val byKind = apps.groupBy { kinds[it.targetPackage] ?: AppKind.TOOLS }
-        val row = AppKind.entries.flatMap { kind -> byKind[kind].orEmpty().map { kind to it } }
-        val cuts = balance(row.map { it.first.ordinal })
-        val groups = cuts.zipWithNext { from, to -> row.subList(from, to) }
-        val totals = byKind.mapValues { it.value.size }
-        val names = groups.map { nameOf(context, it) }
-        return groups.mapIndexed { i, members ->
-            val main = members.groupingBy { it.first }.eachCount().maxBy { it.value }.key
-            val single = members.all { it.first == main }
-            val repeated = names.count { it == names[i] } > 1
-            val range = if (repeated || (single && totals.getValue(main) > members.size)) letterRange(members.map { it.second }) else ""
+        val byKind = apps.groupBy { kinds[it] ?: AppKind.OTHER }
+        val present = AppKind.entries.filter { it in byKind }
+        return balance(present.map { byKind.getValue(it).size }).map { range ->
+            val members = present.slice(range)
+            val main = members.sortedByDescending { byKind.getValue(it).size }.take(2)
             DockSection(
-                label = names[i] + range,
-                glyph = main.glyph,
-                apps = members.map { it.second }.sortedBy { it.sortTitle },
+                label = nameOf(context, main.sortedBy { it.ordinal }),
+                glyph = main[0].glyph,
+                apps = members.flatMap { byKind.getValue(it) }.sortedBy { it.sortTitle },
             )
         }
     }
 
-    private fun letterRange(apps: List<AppInfo>): String {
-        val initials = apps.mapNotNull { it.sortTitle.firstOrNull()?.uppercaseChar() }
-        return if (initials.isEmpty()) "" else " ${initials.min()}–${initials.max()}"
+    private fun nameOf(context: Context, kinds: List<AppKind>): String {
+        val names = kinds.map { context.getString(it.label) }
+        if (names.size < 2) return names[0]
+        return "${names[0]} & ${if (Locale.getDefault().language == "en") names[1].lowercase() else names[1]}"
     }
 
-    private fun nameOf(context: Context, members: List<Pair<AppKind, AppInfo>>): String {
-        val counts = members.groupingBy { it.first }.eachCount()
-        val main = counts.entries.sortedByDescending { it.value }.take(2)
-            .filter { it.value > 1 || counts.size <= 2 }
-            .map { it.key }.sortedBy { it.ordinal }.ifEmpty { counts.keys.take(2) }
-        val first = context.getString(main[0].label)
-        if (main.size < 2) return first
-        var second = context.getString(main[1].label)
-        if (Locale.getDefault().language == "en") second = second.lowercase()
-        return "$first & $second"
-    }
-
-    /**
-     * Finds the cuts that keep groups even, while avoiding to split a kind or to mix many of them.
-     * Returns group boundaries, including 0 and the size.
-     */
-    fun balance(kinds: List<Int>): List<Int> {
-        val n = kinds.size
+    /** Joins neighbours so that the groups are even and few kinds go unnamed. Returns the range of each group. */
+    fun balance(sizes: List<Int>): List<IntRange> {
+        val n = sizes.size
         if (n == 0) return emptyList()
-        val groups = (n / IDEAL_SIZE.toFloat()).roundToInt().coerceIn(1, MAX_GROUPS)
-        val target = n / groups.toDouble()
+        val total = sizes.sum()
+        val groups = (total / IDEAL_SIZE.toFloat()).roundToInt().coerceIn(1, minOf(MAX_GROUPS, n))
+        val target = total / groups.toDouble()
         val best = Array(groups + 1) { DoubleArray(n + 1) { Double.MAX_VALUE } }
         val from = Array(groups + 1) { IntArray(n + 1) }
         best[0][0] = 0.0
         for (g in 1..groups) {
             for (end in g..n) {
-                var mixed = 1
-                for (start in end - 1 downTo g - 1) {
-                    if (start < end - 1 && kinds[start] != kinds[start + 1]) mixed++
+                for (start in g - 1 until end) {
                     if (best[g - 1][start] == Double.MAX_VALUE) continue
-                    val off = (end - start - target) / target
-                    val split = if (start > 0 && kinds[start - 1] == kinds[start]) 0.25 else 0.0
-                    val cost = best[g - 1][start] + off * off * 4 + split + 0.3 * maxOf(0, mixed - 2)
+                    val part = sizes.subList(start, end)
+                    val off = (part.sum() - target) / target
+                    // A name has room for two kinds.
+                    val unnamed = part.sortedDescending().drop(2).sum() / target
+                    val cost = best[g - 1][start] + off * off + 2 * unnamed
                     if (cost < best[g][end]) {
                         best[g][end] = cost
                         from[g][end] = start
@@ -138,32 +134,41 @@ object AppCategories {
                 }
             }
         }
-        val cuts = ArrayDeque(listOf(n))
-        for (g in groups downTo 1) cuts.addFirst(from[g][cuts.first()])
-        return cuts
+        val ranges = ArrayDeque<IntRange>()
+        var end = n
+        for (g in groups downTo 1) {
+            ranges.addFirst(from[g][end] until end)
+            end = from[g][end]
+        }
+        return ranges
     }
 
-    private fun kindsOf(context: Context, apps: List<AppInfo>): Map<String, AppKind> {
-        val result = HashMap<String, AppKind>()
-        val manager = Flowerpot.Manager.getInstance(context)
-        potKinds.forEach { (pot, kind) ->
-            val open = apps.filter { it.targetPackage !in result }
-            try {
-                manager.getPot(pot)?.categorizeApps(open)?.values?.flatten()?.forEach { app ->
-                    app.targetPackage?.let { result.putIfAbsent(it, kind) }
-                }
-            } catch (e: Exception) {
-                Log.w(TAG, "Could not apply the $pot rules", e)
-            }
+    private fun kindsOf(context: Context, apps: List<AppInfo>): Map<AppInfo, AppKind> {
+        val store = try {
+            StoreCategories.load(context)
+        } catch (e: Exception) {
+            Log.w(TAG, "Could not read the store categories", e)
+            null
         }
-        apps.mapNotNull { it.targetPackage }.filter { it !in result }.forEach { name ->
-            systemKind(context, name)?.let { result[name] = it }
+        val words = AppWords.load(context)
+        val pm = context.packageManager
+        return apps.associateWith { app ->
+            val name = app.targetPackage ?: return@associateWith AppKind.OTHER
+            kindOf(app.sortTitle, name, store?.of(name), words) { declaredKind(pm, name) }
         }
-        return result
     }
 
-    private fun systemKind(context: Context, packageName: String): AppKind? {
-        val category = runCatching { context.packageManager.getApplicationInfo(packageName, 0).category }.getOrNull()
+    fun kindOf(title: String, packageName: String, category: String?, words: AppWords, declared: () -> AppKind?): AppKind = words.ofPackage(packageName)
+        ?: clearCategories[category]
+        ?: declared()?.takeIf { it != AppKind.WORK }
+        ?: words.ofName(title, packageName)
+        ?: vagueCategories[category]
+        ?: declared()
+        ?: AppKind.OTHER
+
+    /** What the app says about itself. Few do. */
+    private fun declaredKind(pm: PackageManager, packageName: String): AppKind? {
+        val category = runCatching { pm.getApplicationInfo(packageName, 0).category }.getOrNull()
         return when (category) {
             ApplicationInfo.CATEGORY_GAME -> AppKind.GAMES
             ApplicationInfo.CATEGORY_AUDIO -> AppKind.MUSIC
@@ -171,7 +176,7 @@ object AppCategories {
             ApplicationInfo.CATEGORY_IMAGE -> AppKind.PHOTO
             ApplicationInfo.CATEGORY_SOCIAL -> AppKind.SOCIAL
             ApplicationInfo.CATEGORY_NEWS -> AppKind.READ
-            ApplicationInfo.CATEGORY_MAPS -> AppKind.TRAVEL
+            ApplicationInfo.CATEGORY_MAPS -> AppKind.TRANSIT
             ApplicationInfo.CATEGORY_PRODUCTIVITY -> AppKind.WORK
             else -> null
         }

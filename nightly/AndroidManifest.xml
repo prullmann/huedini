@@ -3,7 +3,19 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
+    <!--
+    Test builds are installed from a downloaded file. Google Play Protect blocks such apps when they
+    declare a notification listener or an accessibility service, so test builds go without notification
+    dots and the gestures that need accessibility access.
+    See https://developers.google.com/android/play-protect/warning-dev-guidance
+    -->
+    <application>
+        <service
+            android:name="com.android.launcher3.notification.NotificationListener"
+            tools:node="remove" />
+        <service
+            android:name="app.lawnchair.LawnchairAccessibilityService"
+            tools:node="remove" />
+    </application>
 
 </manifest>

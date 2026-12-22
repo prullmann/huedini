@@ -5,13 +5,17 @@ import com.android.launcher3.model.data.AppInfo
 import java.text.Collator
 import java.text.Normalizer
 
-/** One letter, color or category with its apps, likeliest first. */
+/** One letter, color or category with its apps, most used first. */
 class DockSection(
     val label: String,
     val apps: List<AppInfo>,
     val swatch: Int? = null,
+    val secondSwatch: Int? = null,
     val glyph: String? = null,
 ) {
+    /** The same section with the most used apps first. The others keep their order. */
+    fun ranked(usage: Map<String, Double>) = DockSection(label, apps.sortedByDescending { usage[LaunchHistory.keyOf(it)] ?: 0.0 }, swatch, secondSwatch, glyph)
+
     /** The label, wrapped to fit a category tile. */
     val lines: List<String> = label.split(" & ").let { if (it.size == 2) listOf("${it[0]} &", it[1]) else it }
 }
@@ -24,7 +28,18 @@ class SmartDockIndex(
     val categories: List<DockSection>,
     val likely: List<LikelyApp>,
 ) {
-    fun withLikely(likely: List<LikelyApp>) = SmartDockIndex(apps, letters, colors, categories, likely)
+    /** Looks at the launch history again: which apps are likely now, and which are used most. */
+    fun ranked(context: Context, history: LaunchHistory): SmartDockIndex {
+        history.update(context, apps)
+        val usage = history.usage()
+        return SmartDockIndex(
+            apps = apps,
+            letters = letters.map { it.ranked(usage) },
+            colors = colors.map { it.ranked(usage) },
+            categories = categories.map { it.ranked(usage) },
+            likely = history.likelyApps(context, apps),
+        )
+    }
 
     companion object {
         val EMPTY = SmartDockIndex(emptyList(), emptyList(), emptyList(), emptyList(), emptyList())
@@ -36,8 +51,8 @@ class SmartDockIndex(
                 letters = letters(sorted),
                 colors = colors(context, sorted),
                 categories = AppCategories.group(context, sorted),
-                likely = history.likelyApps(context, sorted),
-            )
+                likely = emptyList(),
+            ).ranked(context, history)
         }
 
         private fun letters(apps: List<AppInfo>): List<DockSection> {
@@ -71,7 +86,7 @@ class SmartDockIndex(
             }
             return HueBucket.entries.mapNotNull { bucket ->
                 val members = main[bucket].orEmpty() + second[bucket].orEmpty()
-                if (members.isEmpty()) null else DockSection(context.getString(bucket.label), members, swatch = bucket.swatch)
+                if (members.isEmpty()) null else DockSection(context.getString(bucket.label), members, bucket.swatch, bucket.secondSwatch)
             }
         }
     }

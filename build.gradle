@@ -321,7 +321,12 @@ android {
             manifest.srcFile "github/AndroidManifest.xml"
         }
 
-        nightly {
+        // Only the full variant ranks above the manifests whose entries this one removes.
+        lawnWithQuickstepNightlyDebug {
+            manifest.srcFile "nightly/AndroidManifest.xml"
+        }
+
+        lawnWithQuickstepNightlyRelease {
             manifest.srcFile "nightly/AndroidManifest.xml"
         }
 

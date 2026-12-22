@@ -1,6 +1,7 @@
 package app.lawnchair.smartspace.provider
 
 import android.app.Activity
+import android.content.ComponentName
 import android.content.Context
 import android.graphics.drawable.Icon
 import app.lawnchair.BlankActivity
@@ -13,6 +14,7 @@ import app.lawnchair.ui.preferences.components.isNotificationServiceEnabled
 import app.lawnchair.ui.preferences.components.notificationDotsEnabled
 import app.lawnchair.ui.preferences.navigation.General
 import com.android.launcher3.R
+import com.android.launcher3.notification.NotificationListener
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.first
@@ -23,6 +25,11 @@ class NowPlayingProvider(context: Context) :
         R.string.smartspace_now_playing,
         { smartspaceNowPlaying },
     ) {
+
+    /** Test builds leave out the notification listener. Without it, asking for access could never succeed. */
+    override val isAvailable = runCatching {
+        context.packageManager.getServiceInfo(ComponentName(context, NotificationListener::class.java), 0)
+    }.isSuccess
 
     private val defaultIcon = Icon.createWithResource(context, R.drawable.ic_music_note)
 
