@@ -79,7 +79,7 @@
         <item quantity="one">%da</item>
         <item quantity="other">%da</item>
     </plurals>
-    <string name="managed_by_lawnchair">Gerido por Lawnchair</string>
+    <string name="managed_by_lawnchair">Gerido por Huedini</string>
     <!-- When mentioning settings UI -->
     <string name="smartspace_preferences">Preferências</string>
     <string name="settings_button_text">Definições do ecrã principal</string>
@@ -141,7 +141,7 @@
     <string name="my_folder_label">A minha pasta</string>
     <string name="sort_active_items_action">Ordenar itens ativos</string>
     <!-- A11y description -->
-    <string name="accessibility_service_description">Para efetuar algumas ações, o Lawnchair precisa de permissões de Acessibilidade \n\nPor favor ative os serviços de acessibilidade.\n\n Para bloquear o seu telefone ou abrir o ecrã de Recentes, o Lawnchair usa os serviços de acessibilidade.</string>
+    <string name="accessibility_service_description">Para efetuar algumas ações, o Huedini precisa de permissões de Acessibilidade \n\nPor favor ative os serviços de acessibilidade.\n\n Para bloquear o seu telefone ou abrir o ecrã de Recentes, o Huedini usa os serviços de acessibilidade.</string>
     <string name="x_with_y_count">%1$s (%2$d)</string>
     <string name="x_by_y">%1$d &#xd7; %2$d</string>
     <string name="x_and_y">%1$s &amp; %2$s</string>
@@ -182,7 +182,7 @@
     <string name="backup_and_restore_description">Guardar configurações, repor cópia de segurança</string>
     <string name="about_label">Sobre</string>
     <string name="app_info_drop_target_label">Informação das aplicações</string>
-    <string name="debug_restart_launcher">Reiniciar o Lawnchair</string>
+    <string name="debug_restart_launcher">Reiniciar o Huedini</string>
     <string name="experimental_features_label">Funcionalidades experimentais</string>
     <!-- Experimental features -->
     <string name="workspace_label">Área de trabalho</string>
@@ -239,13 +239,13 @@
     <string name="dismissed_prediction_apps_label_with_count">Aplicações bloqueadas (%1$d)</string>
     <string name="prediction_system_settings">Gerir Sugestões do sistema</string>
     <string name="missing_usage_access_label">Necessário acesso à Acessibilidade</string>
-    <string name="missing_usage_access_desc">Para utilizar as Sugestões de aplicações, ligue o controlo de utilização para <xliff:g id="name" example="Lawnchair">%1$s</xliff:g></string>
+    <string name="missing_usage_access_desc">Para utilizar as Sugestões de aplicações, ligue o controlo de utilização para <xliff:g id="name" example="Huedini">%1$s</xliff:g></string>
     <!--
 
     Notifications
 
     -->
-    <string name="set_default_launcher_tip">Para aceder a atalhos e funcionalidades adicionais, define o Lawnchair como o teu launcher predefinido</string>
+    <string name="set_default_launcher_tip">Para aceder a atalhos e funcionalidades adicionais, define o Huedini como o teu launcher predefinido</string>
     <string name="notification_dots">Pontos de notificação</string>
     <string name="show_notification_count">Mostrar contador de notificações</string>
     <string name="notification_dots_color">Cor do ponto de notificação</string>
@@ -444,11 +444,11 @@
     <string name="torch_status_on">Lanterna ligada</string>
     <string name="torch_action_off">Tocar para desligar</string>
     <!-- Onboarding strings -->
-    <string name="onboarding_open_settings_title">Configurar Lawnchair</string>
+    <string name="onboarding_open_settings_title">Configurar Huedini</string>
     <string name="onboarding_open_settings_subtitle">Pressionar o ecrã principal para abrir as configurações do launcher</string>
-    <string name="onboarding_major_upgrade_title">Conheça o novo Lawnchair</string>
+    <string name="onboarding_major_upgrade_title">Conheça o novo Huedini</string>
     <string name="onboarding_major_upgrade_subtitle">Ver o que há de novo</string>
-    <string name="onboarding_welcome">Bem-vindo ao Lawnchair!</string>
+    <string name="onboarding_welcome">Bem-vindo ao Huedini!</string>
     <string name="onboarding_swipe_up">Deslizar para cima para abrir o menu de aplicações</string>
     <!-- Smartspacer strings -->
     <string name="maximum_number_of_targets">Número máximo de alvos</string>
@@ -459,7 +459,7 @@
     <string name="event_provider_missing_notification_dots">Para usar <xliff:g example="My Provider" id="providerName">%1$s</xliff:g>, ative os pontos de notificação</string>
     <!-- Toggle button for enabling Smartspace -->
     <string name="smartspace_widget_toggle_label">Mostrar no ecrã principal</string>
-    <string name="smartspace_widget_toggle_description">O At a Glance pode ser adicionado manualmente ao ecrã principal através dos Widgets do Lawnchair</string>
+    <string name="smartspace_widget_toggle_description">O At a Glance pode ser adicionado manualmente ao ecrã principal através dos Widgets do Huedini</string>
     <!-- List of available providers -->
     <string name="smartspace_mode_label">Fornecedor de visualização rápida</string>
     <string name="smartspace_mode_google">Google</string>
@@ -551,15 +551,15 @@
     <string name="gesture_handler_open_assistant">Abrir assistente</string>
     <string name="pick_app_for_gesture">Escolher aplicação</string>
     <string name="dt2s_admin_hint_title">Requer permissões de Administrador</string>
-    <string name="dt2s_admin_hint">Para usar o duplo toque para Suspender, defina o Lawnchair como uma aplicação de administração do dispositivo. Toque em \"Abrir definições\", depois em \"Ativar esta aplicação de administração do dispositivo.\"</string>
+    <string name="dt2s_admin_hint">Para usar o duplo toque para Suspender, defina o Huedini como uma aplicação de administração do dispositivo. Toque em \"Abrir definições\", depois em \"Ativar esta aplicação de administração do dispositivo.\"</string>
     <string name="dt2s_admin_warning">Os gestos para Suspender o ecrã serão desativados.</string>
     <string name="d2ts_recents_a11y_hint_title">Ativar o serviço de Acessibilidade</string>
     <string name="sleep_a11y_hint">duplo toque para Suspender</string>
     <string name="notifications_fallback_a11y_hint">abrir o painel de notificações</string>
     <string name="quick_settings_a11y_hint">abrir o painel de definições rápidas</string>
     <string name="recents_screen_a11y_hint">abrir os itens recentes</string>
-    <string name="generic_a11y_hint">Para usar o %1$s, ative o serviço de Acessibilidade do Lawnchair. Toque em \"Abrir Definições,\" depois selecione \"Lawnchair\" e ative \"Utilizar Lawnchair.\"</string>
-    <string name="generic_a11y_disclaimer">Lawnchair usa o método `performGlobalAction` da Accessibilidade para executar esta ação. Esta é uma permissão sensível que permite monitorizar outras aplicações. No entanto, o Lawnchair não está configurado para essa funcionalidade e não recebe eventos.</string>
+    <string name="generic_a11y_hint">Para usar o %1$s, ative o serviço de Acessibilidade do Huedini. Toque em \"Abrir Definições,\" depois selecione \"Huedini\" e ative \"Utilizar Huedini.\"</string>
+    <string name="generic_a11y_disclaimer">Huedini usa o método `performGlobalAction` da Accessibilidade para executar esta ação. Esta é uma permissão sensível que permite monitorizar outras aplicações. No entanto, o Huedini não está configurado para essa funcionalidade e não recebe eventos.</string>
     <string name="sleep_mode_label">Suspender</string>
     <string name="sleep_mode_auto">Automático</string>
     <string name="sleep_mode_root">Raíz</string>
@@ -570,7 +570,7 @@
     Bug reporting
 
     -->
-    <string name="lawnchair_bug_report">Relatório de erro do Lawnchair</string>
+    <string name="lawnchair_bug_report">Relatório de erro do Huedini</string>
     <string name="crash_report_notif_title">%1$s parou de funcionar</string>
     <string name="action_upload_crash_report">Carregar registo de falhas</string>
     <string name="action_upload_error">Falha no envio</string>
@@ -687,7 +687,7 @@
     <string name="unfolded_label">Desdobrado</string>
     <string name="when_folded_label">Quando dobrado</string>
     <string name="when_unfolded_label">Quando desdobrado</string>
-    <string name="unfolded_grid_description">O Lawnchair junta duas páginas para preencher um ecrã maior</string>
+    <string name="unfolded_grid_description">O Huedini junta duas páginas para preencher um ecrã maior</string>
     <string name="foldable_columns_error">O valor dobrado deve ser menor ou igual ao valor de desdobrado. Ele será automaticamente ajustado se necessário.</string>
     <string name="hotseat_bottom_space_label">Preenchimento inferior</string>
     <string name="page_indicator_height">Altura do indicador de página</string>
@@ -735,7 +735,7 @@
     <string name="folder_animation_speed_default">Predefinido</string>
     <string name="folder_animation_speed_fast">Rápido</string>
     <!-- Quickstep settings -->
-    <string name="quickswitch_ignored_warning">Estas definições serão ignoradas, pois o Lawnchair não está definido como o launcher padrão</string>
+    <string name="quickswitch_ignored_warning">Estas definições serão ignoradas, pois o Huedini não está definido como o launcher padrão</string>
     <string name="quickstep_incompatible">Integração incompatível com o sistema</string>
     <string name="quickstep_incompatible_description">O seu dispositivo está configurado para ter gestos do sistema, conhecidos como Quickstep, fornecidos por %1$s, mas esta versão de %1$s não é compatível com a versão do seu Android. Para continuar a usar o seu dispositivo, desinstale as atualizações de %1$s ou desative %1$s como fornecedor de gestos do sistema.</string>
     <string name="custom_translucent_background_alpha_label">Opacidade do fundo</string>
@@ -827,7 +827,7 @@
     <string name="missing_notification_access_label">Necessário acesso às notificações</string>
     <string name="missing_notification_access_desc">Para mostrar os pontos de notificação, ative as notificações para <xliff:g id="name" example="Meu aplicativo">%1$s</xliff:g>    </string>
     <string name="warn_contact_permission_title">Necessária permissão de acesso aos contactos</string>
-    <string name="warn_contact_permission_content">Para pesquisar contactos, conceda ao Lawnchair as permissões de acesso a <xliff:g id="name" example="My App">%1$s</xliff:g>    </string>
+    <string name="warn_contact_permission_content">Para pesquisar contactos, conceda ao Huedini as permissões de acesso a <xliff:g id="name" example="My App">%1$s</xliff:g>    </string>
     <string name="permissions_music_audio">Necessária permissão de acesso às músicas</string>
     <string name="permissions_music_audio_description">Para pesquisar músicas e outros arquivos de áudio, <xliff:g id="name" example="My App">%1$s</xliff:g> precisa de conceder permissões de acesso a Música e Áudio</string>
     <!-- Photos and videos -->

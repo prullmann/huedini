@@ -15,7 +15,6 @@
  */
 package com.android.launcher3.util;
 
-import static com.android.launcher3.LauncherState.ALL_APPS;
 import static com.android.launcher3.LauncherState.NORMAL;
 import static com.android.launcher3.LauncherState.OVERVIEW;
 import static com.android.launcher3.accessibility.LauncherAccessibilityDelegate.getSupportedActions;
@@ -82,7 +81,7 @@ public class KeyboardShortcutsDelegate {
             switch (keyCode) {
                 case KeyEvent.KEYCODE_A:
                     if (mLauncher.isInState(NORMAL)) {
-                        mLauncher.getStateManager().goToState(ALL_APPS);
+                        mLauncher.onAllAppsRequested();
                         return true;
                     }
                     break;

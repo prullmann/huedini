@@ -50,6 +50,7 @@
         -->
         <activity
             android:name="app.lawnchair.LawnchairLauncher"
+            android:label="@string/short_app_name"
             android:launchMode="singleTask"
             android:clearTaskOnLaunch="true"
             android:stateNotNeeded="true"

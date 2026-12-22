@@ -73,7 +73,7 @@
     <plurals name="time_years_ago">
         <item quantity="other">%d年</item>
     </plurals>
-    <string name="managed_by_lawnchair">由 Lawnchair 管理</string>
+    <string name="managed_by_lawnchair">由 Huedini 管理</string>
     <!-- When mentioning settings UI -->
     <string name="smartspace_preferences">偏好設定</string>
     <string name="settings_button_text">主畫面設定</string>
@@ -135,7 +135,7 @@
     <string name="my_folder_label">我的資料夾</string>
     <string name="sort_active_items_action">排序使用中項目</string>
     <!-- A11y description -->
-    <string name="accessibility_service_description">當您使用手勢執行某些動作時，例如鎖定手機，Lawnchair 需要無障礙存取權。\n\nLawnchair 不會監視您的操作，儘管所有無障礙服務都必須取得這項權限。Lawnchair 會捨棄系統傳送的任何事件。\n\n若要鎖定手機或開啟「最近使用的應用程式」畫面，Lawnchair 會使用 performGlobalAction 無障礙服務。</string>
+    <string name="accessibility_service_description">當您使用手勢執行某些動作時，例如鎖定手機，Huedini 需要無障礙存取權。\n\nHuedini 不會監視您的操作，儘管所有無障礙服務都必須取得這項權限。Huedini 會捨棄系統傳送的任何事件。\n\n若要鎖定手機或開啟「最近使用的應用程式」畫面，Huedini 會使用 performGlobalAction 無障礙服務。</string>
     <string name="x_with_y_count">%1$s (%2$d)</string>
     <string name="x_by_y">%1$d &#xd7; %2$d</string>
     <string name="x_and_y">%1$s &amp; %2$s</string>
@@ -176,7 +176,7 @@
     <string name="backup_and_restore_description">儲存目前設定並還原備份</string>
     <string name="about_label">關於</string>
     <string name="app_info_drop_target_label">應用程式資訊</string>
-    <string name="debug_restart_launcher">重啟 Lawnchair</string>
+    <string name="debug_restart_launcher">重啟 Huedini</string>
     <string name="experimental_features_label">實驗性功能</string>
     <!-- Experimental features -->
     <string name="workspace_label">工作空間</string>
@@ -233,13 +233,13 @@
     <string name="dismissed_prediction_apps_label_with_count">已封鎖的應用程式（%1$d）</string>
     <string name="prediction_system_settings">管理系統建議</string>
     <string name="missing_usage_access_label">需要使用情況存取權</string>
-    <string name="missing_usage_access_desc">若要改善應用程式建議準確度，請為 <xliff:g id="name" example="Lawnchair">%1$s</xliff:g> 開啟使用情況存取權</string>
+    <string name="missing_usage_access_desc">若要改善應用程式建議準確度，請為 <xliff:g id="name" example="Huedini">%1$s</xliff:g> 開啟使用情況存取權</string>
     <!--
 
     Notifications
 
     -->
-    <string name="set_default_launcher_tip">若要使用捷徑及額外功能，請將 Lawnchair 設為預設啟動器</string>
+    <string name="set_default_launcher_tip">若要使用捷徑及額外功能，請將 Huedini 設為預設啟動器</string>
     <string name="notification_dots">通知圓點</string>
     <string name="show_notification_count">顯示通知數量</string>
     <string name="notification_dots_color">通知圓點顏色</string>
@@ -438,11 +438,11 @@
     <string name="torch_status_on">閃光燈開啟</string>
     <string name="torch_action_off">點擊關閉</string>
     <!-- Onboarding strings -->
-    <string name="onboarding_open_settings_title">設定 Lawnchair</string>
+    <string name="onboarding_open_settings_title">設定 Huedini</string>
     <string name="onboarding_open_settings_subtitle">長按桌面空白處以開啟設定</string>
-    <string name="onboarding_major_upgrade_title">認識全新的 Lawnchair</string>
+    <string name="onboarding_major_upgrade_title">認識全新的 Huedini</string>
     <string name="onboarding_major_upgrade_subtitle">查看新功能</string>
-    <string name="onboarding_welcome">歡迎使用 Lawnchair！</string>
+    <string name="onboarding_welcome">歡迎使用 Huedini！</string>
     <string name="onboarding_swipe_up">向上滑動開啟應用抽屜</string>
     <!-- Smartspacer strings -->
     <string name="maximum_number_of_targets">目標數量上限</string>
@@ -453,7 +453,7 @@
     <string name="event_provider_missing_notification_dots">若要使用<xliff:g example="My Provider" id="providerName">%1$s</xliff:g>，請開啟通知圓點</string>
     <!-- Toggle button for enabling Smartspace -->
     <string name="smartspace_widget_toggle_label">在主畫面顯示</string>
-    <string name="smartspace_widget_toggle_description">資訊一覽可透過 Lawnchair 小工具新增至主畫面</string>
+    <string name="smartspace_widget_toggle_description">資訊一覽可透過 Huedini 小工具新增至主畫面</string>
     <!-- List of available providers -->
     <string name="smartspace_mode_label">資訊一覽提供方</string>
     <string name="smartspace_mode_google">Google</string>
@@ -545,15 +545,15 @@
     <string name="gesture_handler_open_assistant">開啟助理</string>
     <string name="pick_app_for_gesture">選擇應用程式</string>
     <string name="dt2s_admin_hint_title">需要管理員權限</string>
-    <string name="dt2s_admin_hint">若要讓裝置進入休眠，請將 Lawnchair 設為裝置管理員應用程式。輕觸「開啟設定」，然後輕觸「啟用這個裝置管理員應用程式」。</string>
+    <string name="dt2s_admin_hint">若要讓裝置進入休眠，請將 Huedini 設為裝置管理員應用程式。輕觸「開啟設定」，然後輕觸「啟用這個裝置管理員應用程式」。</string>
     <string name="dt2s_admin_warning">讓裝置進入休眠的手勢將會關閉。</string>
     <string name="d2ts_recents_a11y_hint_title">啟用無障礙服務</string>
     <string name="sleep_a11y_hint">讓裝置進入休眠</string>
     <string name="notifications_fallback_a11y_hint">開啟通知面板</string>
     <string name="quick_settings_a11y_hint">開啟快速設定面板</string>
     <string name="recents_screen_a11y_hint">開啟「最近使用的應用程式」畫面</string>
-    <string name="generic_a11y_hint">若要%1$s，請開啟 Lawnchair 無障礙服務。輕觸「開啟設定」，選擇「Lawnchair」，然後開啟「使用 Lawnchair」。</string>
-    <string name="generic_a11y_disclaimer">Lawnchair 使用無障礙功能的 「performGlobalAction」 方法來執行此動作。此為敏感權限，允許監控其他應用程式；但 Lawnchair 並未設定該功能，也不會接收任何事件。</string>
+    <string name="generic_a11y_hint">若要%1$s，請開啟 Huedini 無障礙服務。輕觸「開啟設定」，選擇「Huedini」，然後開啟「使用 Huedini」。</string>
+    <string name="generic_a11y_disclaimer">Huedini 使用無障礙功能的 「performGlobalAction」 方法來執行此動作。此為敏感權限，允許監控其他應用程式；但 Huedini 並未設定該功能，也不會接收任何事件。</string>
     <string name="sleep_mode_label">休眠模式</string>
     <string name="sleep_mode_auto">自動</string>
     <string name="sleep_mode_root">Root 權限</string>
@@ -564,7 +564,7 @@
     Bug reporting
 
     -->
-    <string name="lawnchair_bug_report">回報 Lawnchair 問題</string>
+    <string name="lawnchair_bug_report">回報 Huedini 問題</string>
     <string name="crash_report_notif_title">%1$s 已崩潰</string>
     <string name="action_upload_crash_report">上傳錯誤報告</string>
     <string name="action_upload_error">上傳失敗</string>
@@ -681,7 +681,7 @@
     <string name="unfolded_label">展開狀態</string>
     <string name="when_folded_label">折疊時</string>
     <string name="when_unfolded_label">展開時</string>
-    <string name="unfolded_grid_description">Lawnchair 會將兩個頁面配對顯示，以填滿展開後的較大螢幕</string>
+    <string name="unfolded_grid_description">Huedini 會將兩個頁面配對顯示，以填滿展開後的較大螢幕</string>
     <string name="foldable_columns_error">折疊時的數值必須小於或等於展開時的數值，系統將在必要時自動調整。</string>
     <string name="hotseat_bottom_space_label">底部邊距</string>
     <string name="page_indicator_height">頁面指示器高度</string>
@@ -728,7 +728,7 @@
     <string name="folder_animation_speed_default">預設</string>
     <string name="folder_animation_speed_fast">快</string>
     <!-- Quickstep settings -->
-    <string name="quickswitch_ignored_warning">由於 Lawnchair 尚未設為「最近使用的應用程式」畫面提供者，這些設定將會被忽略</string>
+    <string name="quickswitch_ignored_warning">由於 Huedini 尚未設為「最近使用的應用程式」畫面提供者，這些設定將會被忽略</string>
     <string name="quickstep_incompatible">系統整合不相容</string>
     <string name="quickstep_incompatible_description">您的裝置已設定由 %1$s 提供名為 Quickstep 的系統手勢，但此版本的 %1$s 與您的 Android 版本不相容。若要繼續使用裝置，請解除安裝 %1$s 的更新，或停用 %1$s 作為系統手勢提供者。</string>
     <string name="custom_translucent_background_alpha_label">自訂背景不透明度</string>

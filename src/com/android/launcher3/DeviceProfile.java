@@ -93,6 +93,7 @@ import app.lawnchair.DeviceProfileOverrides;
 import app.lawnchair.LawnchairApp;
 import app.lawnchair.LawnchairAppKt;
 import app.lawnchair.hotseat.HotseatMode;
+import app.lawnchair.smartdock.DockGeometry;
 import app.lawnchair.preferences.PreferenceManager;
 import app.lawnchair.preferences2.PreferenceManager2;
 import app.lawnchair.theme.color.ColorOption;
@@ -938,7 +939,9 @@ public class DeviceProfile {
         }
         var isHotseatEnabled = PreferenceCacheExtensionsKt.firstCached(preferenceManager2.isHotseatEnabled());
         if (!isHotseatEnabled) {
-            hotseatBarSizePx = 0;
+            // Huedini: the smart dock and the search bar take the place of the hotseat.
+            hotseatBarSizePx = isVerticalBarLayout() ? 0
+                    : pxFromDp(DockGeometry.RESERVED_DP, mMetrics) + mInsets.bottom;
         }
     }
 

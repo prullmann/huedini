@@ -26,7 +26,9 @@ import android.os.Bundle
 import android.util.Pair
 import android.view.Display
 import android.view.View
+import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewTreeObserver
+import android.widget.FrameLayout
 import android.window.SplashScreen
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -45,6 +47,7 @@ import app.lawnchair.preferences2.PreferenceManager2
 import app.lawnchair.preferences2.firstCached
 import app.lawnchair.root.RootHelperManager
 import app.lawnchair.root.RootNotAvailableException
+import app.lawnchair.smartdock.SmartDockView
 import app.lawnchair.theme.ThemeProvider
 import app.lawnchair.ui.popup.LauncherOptionsPopup
 import app.lawnchair.ui.popup.LawnchairShortcut
@@ -156,10 +159,15 @@ class LawnchairLauncher : QuickstepLauncher() {
     private var hasBackGesture = false
 
     val gestureController by unsafeLazy { GestureController(this) }
+    private var smartDock: SmartDockView? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         layoutInflater.factory2 = LawnchairLayoutFactory(this)
         super.onCreate(savedInstanceState)
+        smartDock = SmartDockView(this).also {
+            // Above the home screen, below everything that opens over it.
+            dragLayer.addView(it, dragLayer.indexOfChild(findViewById(R.id.page_indicator)) + 1, FrameLayout.LayoutParams(MATCH_PARENT, MATCH_PARENT))
+        }
 
         prefs.launcherTheme.subscribeChanges(this, ::updateTheme)
         prefs.feedProvider.subscribeChanges(this, defaultOverlay::reconnect)
@@ -263,6 +271,7 @@ class LawnchairLauncher : QuickstepLauncher() {
             }
         }
 
+        smartDock?.goHome()
         super.onNewIntent(intent)
     }
 
@@ -297,7 +306,23 @@ class LawnchairLauncher : QuickstepLauncher() {
         }
     }
 
+    override fun onAllAppsRequested() {
+        stateManager.goToState(LauncherState.NORMAL)
+        smartDock?.openLetters()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        smartDock?.onShown()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        smartDock?.onHidden()
+    }
+
     override fun onStateBack() {
+        if (smartDock?.goHome() == true) return
         val searchInput = mAppsView?.searchUiManager?.editText
         val isSearching = mAppsView?.isSearching == true || searchInput?.hasFocus() == true
         if (isSearching) {

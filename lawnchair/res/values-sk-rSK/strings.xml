@@ -91,7 +91,7 @@
         <item quantity="many">%dr</item>
         <item quantity="other">%dr</item>
     </plurals>
-    <string name="managed_by_lawnchair">Spravované Lawnchair</string>
+    <string name="managed_by_lawnchair">Spravované Huedini</string>
     <!-- When mentioning settings UI -->
     <string name="smartspace_preferences">Predvoľby</string>
     <string name="settings_button_text">Nastavenia spúšťača</string>
@@ -153,7 +153,7 @@
     <string name="my_folder_label">Môj priečinok</string>
     <string name="sort_active_items_action">Zoradiť aktívne položky</string>
     <!-- A11y description -->
-    <string name="accessibility_service_description">Na vykonanie určitých akcií, keď použijete gesto, ako napríklad uzamknutie telefónu, vyžaduje Lawnchair prístup k službe prístupnosti.\n\nLawnchair vaše akcie nesleduje, hoci všetky služby prístupnosti toto oprávnenie vyžadujú. Lawnchair zahodí všetky udalosti odoslané systémom.\n\nPre uzamknutie telefónu alebo otvorenie obrazovky posledných aplikácií Lawnchair využíva službu prístupnosti performGlobalAction.</string>
+    <string name="accessibility_service_description">Na vykonanie určitých akcií, keď použijete gesto, ako napríklad uzamknutie telefónu, vyžaduje Huedini prístup k službe prístupnosti.\n\nHuedini vaše akcie nesleduje, hoci všetky služby prístupnosti toto oprávnenie vyžadujú. Huedini zahodí všetky udalosti odoslané systémom.\n\nPre uzamknutie telefónu alebo otvorenie obrazovky posledných aplikácií Huedini využíva službu prístupnosti performGlobalAction.</string>
     <string name="x_with_y_count">%1$s (%2$d)</string>
     <string name="x_by_y">%1$d &#xd7; %2$d</string>
     <string name="x_and_y">%1$s a %2$s</string>
@@ -194,7 +194,7 @@
     <string name="backup_and_restore_description">Uložiť aktuálne nastavenia, obnoviť zálohu</string>
     <string name="about_label">O aplikácii</string>
     <string name="app_info_drop_target_label">Informácie o aplikácii</string>
-    <string name="debug_restart_launcher">Reštartovať Lawnchair</string>
+    <string name="debug_restart_launcher">Reštartovať Huedini</string>
     <string name="experimental_features_label">Experimentálne funkcie</string>
     <!-- Experimental features -->
     <string name="workspace_label">Workspace</string>
@@ -251,13 +251,13 @@
     <string name="dismissed_prediction_apps_label_with_count">Blokované aplikácie (%1$d)</string>
     <string name="prediction_system_settings">Spravovať systémové návrhy</string>
     <string name="missing_usage_access_label">Vyžaduje sa prístup k údajom o používaní</string>
-    <string name="missing_usage_access_desc">Ak chcete zlepšiť návrhy aplikácií, povoľte prístup k údajom o používaní pre <xliff:g id="name" example="Lawnchair">%1$s</xliff:g></string>
+    <string name="missing_usage_access_desc">Ak chcete zlepšiť návrhy aplikácií, povoľte prístup k údajom o používaní pre <xliff:g id="name" example="Huedini">%1$s</xliff:g></string>
     <!--
 
     Notifications
 
     -->
-    <string name="set_default_launcher_tip">Pre prístup ku skratkám a ďalším funkciám nastavte Lawnchair ako predvolený spúšťač</string>
+    <string name="set_default_launcher_tip">Pre prístup ku skratkám a ďalším funkciám nastavte Huedini ako predvolený spúšťač</string>
     <string name="notification_dots">Bodky upozornení</string>
     <string name="show_notification_count">Zobraziť počet oznámení</string>
     <string name="notification_dots_color">Farba bodky upozornení</string>
@@ -456,11 +456,11 @@
     <string name="torch_status_on">Svietidlo zapnuté</string>
     <string name="torch_action_off">Kliknutím vypnete</string>
     <!-- Onboarding strings -->
-    <string name="onboarding_open_settings_title">Nastaviť Lawnchair</string>
+    <string name="onboarding_open_settings_title">Nastaviť Huedini</string>
     <string name="onboarding_open_settings_subtitle">Dlhým stlačením na domovskej obrazovke otvoríte nastavenia</string>
-    <string name="onboarding_major_upgrade_title">Zoznámte sa s Lawnchair</string>
+    <string name="onboarding_major_upgrade_title">Zoznámte sa s Huedini</string>
     <string name="onboarding_major_upgrade_subtitle">Pozrieť, čo je nové</string>
-    <string name="onboarding_welcome">Vitajte v Lawnchair!</string>
+    <string name="onboarding_welcome">Vitajte v Huedini!</string>
     <string name="onboarding_swipe_up">Potiahnutím nahor otvoríte ponuku aplikácií</string>
     <!-- Smartspacer strings -->
     <string name="maximum_number_of_targets">Maximálny počet cieľov</string>
@@ -471,7 +471,7 @@
     <string name="event_provider_missing_notification_dots">Ak chcete používať <xliff:g example="My Provider" id="providerName">%1$s</xliff:g>, zapnite bodky upozornení</string>
     <!-- Toggle button for enabling Smartspace -->
     <string name="smartspace_widget_toggle_label">Zobraziť na domovskej obrazovke</string>
-    <string name="smartspace_widget_toggle_description">Funkciu „Prehľad udalostí“ možno pridať na domovskú obrazovku pomocou widgetu Lawnchair</string>
+    <string name="smartspace_widget_toggle_description">Funkciu „Prehľad udalostí“ možno pridať na domovskú obrazovku pomocou widgetu Huedini</string>
     <!-- List of available providers -->
     <string name="smartspace_mode_label">Poskytovateľ prehľadu udalostí</string>
     <string name="smartspace_mode_google">Google</string>
@@ -563,15 +563,15 @@
     <string name="gesture_handler_open_assistant">Otvoriť asistenta</string>
     <string name="pick_app_for_gesture">Vybrať aplikáciu</string>
     <string name="dt2s_admin_hint_title">Nutné povolenia správcu</string>
-    <string name="dt2s_admin_hint">Ak chcete zariadenie uspať, nastavte Lawnchair ako aplikáciu správcu zariadenia. Klepnite na „Otvoriť nastavenia“ a následne na „Aktivovať túto aplikáciu ako správca zariadenia“.</string>
+    <string name="dt2s_admin_hint">Ak chcete zariadenie uspať, nastavte Huedini ako aplikáciu správcu zariadenia. Klepnite na „Otvoriť nastavenia“ a následne na „Aktivovať túto aplikáciu ako správca zariadenia“.</string>
     <string name="dt2s_admin_warning">Gestá na uvedenie zariadenia do režimu spánku budú vypnuté.</string>
     <string name="d2ts_recents_a11y_hint_title">Zapnúť službu prístupnosti</string>
     <string name="sleep_a11y_hint">prepnúť zariadenie do režimu spánku</string>
     <string name="notifications_fallback_a11y_hint">otvoriť panel upozornení</string>
     <string name="quick_settings_a11y_hint">otvoriť panel rýchlych nastavení</string>
     <string name="recents_screen_a11y_hint">otvoriť obrazovku s nedávnymi položkami</string>
-    <string name="generic_a11y_hint">Pre %1$s zapnite službu prístupnosti Lawnchair. Kliknite na „Otvoriť nastavenia“, vyberte „Lawnchair“ a zapnite možnosť „Používať Lawnchair“.</string>
-    <string name="generic_a11y_disclaimer">Lawnchair využíva metódu `performGlobalAction` v rámci rozhrania pre sprístupnenie na vykonanie tejto akcie. Ide o citlivé oprávnenie, ktoré umožňuje monitorovať iné aplikácie. Aplikácia Lawnchair však na túto funkcionalitu nie je nakonfigurovaná a nezaznamenáva žiadne udalosti.</string>
+    <string name="generic_a11y_hint">Pre %1$s zapnite službu prístupnosti Huedini. Kliknite na „Otvoriť nastavenia“, vyberte „Huedini“ a zapnite možnosť „Používať Huedini“.</string>
+    <string name="generic_a11y_disclaimer">Huedini využíva metódu `performGlobalAction` v rámci rozhrania pre sprístupnenie na vykonanie tejto akcie. Ide o citlivé oprávnenie, ktoré umožňuje monitorovať iné aplikácie. Aplikácia Huedini však na túto funkcionalitu nie je nakonfigurovaná a nezaznamenáva žiadne udalosti.</string>
     <string name="sleep_mode_label">Režim spánku</string>
     <string name="sleep_mode_auto">Automatický</string>
     <string name="sleep_mode_root">Root</string>
@@ -582,7 +582,7 @@
     Bug reporting
 
     -->
-    <string name="lawnchair_bug_report">Správa o chybe v Lawnchair</string>
+    <string name="lawnchair_bug_report">Správa o chybe v Huedini</string>
     <string name="crash_report_notif_title">Aplikácia %1$s zlyhala</string>
     <string name="action_upload_crash_report">Odoslať hlásenie o páde</string>
     <string name="action_upload_error">Odosielanie zlyhalo</string>
@@ -699,7 +699,7 @@
     <string name="unfolded_label">Rozvinutý</string>
     <string name="when_folded_label">Keď je zložený</string>
     <string name="when_unfolded_label">Keď je rozvinutý</string>
-    <string name="unfolded_grid_description">Lawnchair spája dve stránky dohromady, aby zaplnili väčšiu časť displeja</string>
+    <string name="unfolded_grid_description">Huedini spája dve stránky dohromady, aby zaplnili väčšiu časť displeja</string>
     <string name="foldable_columns_error">Hodnota zloženia musí byť menšia alebo rovná rozloženej hodnote. V prípade potreby sa automaticky upraví.</string>
     <string name="hotseat_bottom_space_label">Spodná medzera</string>
     <string name="page_indicator_height">Výška indikátoru stránok</string>
@@ -749,7 +749,7 @@
     <string name="folder_animation_speed_default">Predvolené</string>
     <string name="folder_animation_speed_fast">Rýchla</string>
     <!-- Quickstep settings -->
-    <string name="quickswitch_ignored_warning">Tieto nastavenia budú ignorované, pretože Lawnchair nie je nastavený ako poskytovateľ obrazovky nedávnych aplikácií</string>
+    <string name="quickswitch_ignored_warning">Tieto nastavenia budú ignorované, pretože Huedini nie je nastavený ako poskytovateľ obrazovky nedávnych aplikácií</string>
     <string name="quickstep_incompatible">Nekompatibilná integrácia systému</string>
     <string name="quickstep_incompatible_description">Vaše zariadenie je nakonfigurované tak, že systémové gestá (známe ako Quickstep) poskytuje aplikácia %1$s, avšak táto verzia aplikácie %1$s nie je kompatibilná s vašou verziou systému Android. Ak chcete zariadenie naďalej používať, odinštalujte aktualizácie aplikácie %1$s alebo túto aplikáciu zakážte ako poskytovateľa systémových gest.</string>
     <string name="custom_translucent_background_alpha_label">Vlastná nepriehľadnosť pozadia</string>

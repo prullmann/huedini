@@ -73,7 +73,7 @@
     <plurals name="time_years_ago">
         <item quantity="other">%d년</item>
     </plurals>
-    <string name="managed_by_lawnchair">Lawnchair에서 관리</string>
+    <string name="managed_by_lawnchair">Huedini에서 관리</string>
     <!-- When mentioning settings UI -->
     <string name="smartspace_preferences">설정</string>
     <string name="settings_button_text">홈 화면 설정</string>
@@ -135,7 +135,7 @@
     <string name="my_folder_label">내 폴더</string>
     <string name="sort_active_items_action">활성 항목 정렬</string>
     <!-- A11y description -->
-    <string name="accessibility_service_description">Lawnchair에서 제스처를 사용하여 휴대전화 잠그기와 같은 특정 작업을 수행하려면 접근성 권한이 필요합니다.\n\n모든 접근성 서비스에는 이 권한이 필요하지만, Lawnchair는 사용자의 활동을 감시하지 않습니다. Lawnchair는 시스템에서 전송되는 모든 이벤트를 무시합니다.\n\n휴대폰을 잠그거나 최근 앱 화면을 열기 위해, Lawnchair에서 performGlobalAction 접근성 서비스를 사용합니다.</string>
+    <string name="accessibility_service_description">Huedini에서 제스처를 사용하여 휴대전화 잠그기와 같은 특정 작업을 수행하려면 접근성 권한이 필요합니다.\n\n모든 접근성 서비스에는 이 권한이 필요하지만, Huedini는 사용자의 활동을 감시하지 않습니다. Huedini는 시스템에서 전송되는 모든 이벤트를 무시합니다.\n\n휴대폰을 잠그거나 최근 앱 화면을 열기 위해, Huedini에서 performGlobalAction 접근성 서비스를 사용합니다.</string>
     <string name="x_with_y_count">%1$s (%2$d)</string>
     <string name="x_by_y">%1$d &#xd7; %2$d</string>
     <string name="x_and_y">%1$s &amp; %2$s</string>
@@ -176,7 +176,7 @@
     <string name="backup_and_restore_description">현재 설정 저장, 백업 복원</string>
     <string name="about_label">더 보기</string>
     <string name="app_info_drop_target_label">앱 정보</string>
-    <string name="debug_restart_launcher">Lawnchair 다시 시작</string>
+    <string name="debug_restart_launcher">Huedini 다시 시작</string>
     <string name="experimental_features_label">실험적 기능</string>
     <!-- Experimental features -->
     <string name="workspace_label">워크스페이스</string>
@@ -233,13 +233,13 @@
     <string name="dismissed_prediction_apps_label_with_count">차단한 앱 (%1$d)</string>
     <string name="prediction_system_settings">시스템 제안 관리</string>
     <string name="missing_usage_access_label">사용량 접근 권한 필요</string>
-    <string name="missing_usage_access_desc">앱 제안을 개선하려면, <xliff:g id="name" example="Lawnchair">%1$s</xliff:g>의 사용량 접근을 켜세요</string>
+    <string name="missing_usage_access_desc">앱 제안을 개선하려면, <xliff:g id="name" example="Huedini">%1$s</xliff:g>의 사용량 접근을 켜세요</string>
     <!--
 
     Notifications
 
     -->
-    <string name="set_default_launcher_tip">바로 가기 및 추가 기능에 액세스하려면 Lawnchair를 기본 홈 앱으로 설정하세요.</string>
+    <string name="set_default_launcher_tip">바로 가기 및 추가 기능에 액세스하려면 Huedini를 기본 홈 앱으로 설정하세요.</string>
     <string name="notification_dots">알림 배지</string>
     <string name="show_notification_count">알림 개수 표시</string>
     <string name="notification_dots_color">알림 배지 색상</string>
@@ -438,11 +438,11 @@
     <string name="torch_status_on">손전등 켜짐</string>
     <string name="torch_action_off">눌러서 끄기</string>
     <!-- Onboarding strings -->
-    <string name="onboarding_open_settings_title">Lawnchair 설정하기</string>
+    <string name="onboarding_open_settings_title">Huedini 설정하기</string>
     <string name="onboarding_open_settings_subtitle">홈 화면에서 길게 눌러 설정을 엽니다</string>
-    <string name="onboarding_major_upgrade_title">새 Lawnchair를 만나세요</string>
+    <string name="onboarding_major_upgrade_title">새 Huedini를 만나세요</string>
     <string name="onboarding_major_upgrade_subtitle">새 기능 보기</string>
-    <string name="onboarding_welcome">Lawnchair에 오신것을 환영합니다!</string>
+    <string name="onboarding_welcome">Huedini에 오신것을 환영합니다!</string>
     <string name="onboarding_swipe_up">위로 밀어서 앱서랍 열기</string>
     <!-- Smartspacer strings -->
     <string name="maximum_number_of_targets">최대 타겟 수</string>
@@ -453,7 +453,7 @@
     <string name="event_provider_missing_notification_dots"><xliff:g example="My Provider" id="providerName">%1$s</xliff:g> 서비스를 쓰려면 알림 배지를 켜세요</string>
     <!-- Toggle button for enabling Smartspace -->
     <string name="smartspace_widget_toggle_label">홈 화면에 표시</string>
-    <string name="smartspace_widget_toggle_description">한눈에 보기는 Lawnchair 위젯으로 홈 화면에 추가할 수 있습니다</string>
+    <string name="smartspace_widget_toggle_description">한눈에 보기는 Huedini 위젯으로 홈 화면에 추가할 수 있습니다</string>
     <!-- List of available providers -->
     <string name="smartspace_mode_label">한 눈에 보기 제공자</string>
     <string name="smartspace_mode_google">Google</string>
@@ -545,16 +545,16 @@
     <string name="gesture_handler_open_assistant">어시스턴트 열기</string>
     <string name="pick_app_for_gesture">앱 선택</string>
     <string name="dt2s_admin_hint_title">관리자 권한이 필요합니다</string>
-    <string name="dt2s_admin_hint">기기를 절전 모드로 전환하려면 Lawnchair를 기기 관리자 앱으로 설정하세요. \"설정 열기\"를 탭한 다음 \"이 기기 관리자 앱 활성화\"를 탭하세요.</string>
+    <string name="dt2s_admin_hint">기기를 절전 모드로 전환하려면 Huedini를 기기 관리자 앱으로 설정하세요. \"설정 열기\"를 탭한 다음 \"이 기기 관리자 앱 활성화\"를 탭하세요.</string>
     <string name="dt2s_admin_warning">기기를 절전 모드로 전환하는 제스처 기능이 비활성화됩니다.</string>
     <string name="d2ts_recents_a11y_hint_title">접근성 서비스가 활성화되어야합니다</string>
     <string name="sleep_a11y_hint">기기를 절전 모드로 전환</string>
     <string name="notifications_fallback_a11y_hint">알림창 열기</string>
     <string name="quick_settings_a11y_hint">빠른 설정창 열기</string>
     <string name="recents_screen_a11y_hint">최근 앱 열기</string>
-    <string name="generic_a11y_hint">%1$s하려면, Lawnchair 접근성 서비스를 켜세요. \"설정 열기\"를 탭하고, \"Lawnchair\"를 선택한 다음 \"Lawnchair 사용\"을 켜세요.</string>
-    <string name="generic_a11y_disclaimer">Lawnchair는 접근성의
-\'performGlobalAction\' 메서드를 사용하여 이 작업을 수행합니다. 이는 다른 앱을 모니터링할 수 있는 민감한 권한입니다. 그러나 Lawnchair는 해당 기능을 위해 구성되어 있지 않으며 이벤트를 수신하지 않습니다</string>
+    <string name="generic_a11y_hint">%1$s하려면, Huedini 접근성 서비스를 켜세요. \"설정 열기\"를 탭하고, \"Huedini\"를 선택한 다음 \"Huedini 사용\"을 켜세요.</string>
+    <string name="generic_a11y_disclaimer">Huedini는 접근성의
+\'performGlobalAction\' 메서드를 사용하여 이 작업을 수행합니다. 이는 다른 앱을 모니터링할 수 있는 민감한 권한입니다. 그러나 Huedini는 해당 기능을 위해 구성되어 있지 않으며 이벤트를 수신하지 않습니다</string>
     <string name="sleep_mode_label">절전 모드</string>
     <string name="sleep_mode_auto">자동</string>
     <string name="sleep_mode_root">루트</string>
@@ -565,7 +565,7 @@
     Bug reporting
 
     -->
-    <string name="lawnchair_bug_report">Lawnchair 버그 신고</string>
+    <string name="lawnchair_bug_report">Huedini 버그 신고</string>
     <string name="crash_report_notif_title">%1$s가 종료되었습니다</string>
     <string name="action_upload_crash_report">크래시 로그 업로드</string>
     <string name="action_upload_error">업로드 실패</string>
@@ -682,7 +682,7 @@
     <string name="unfolded_label">펼침</string>
     <string name="when_folded_label">접었을 때</string>
     <string name="when_unfolded_label">펼쳤을 때</string>
-    <string name="unfolded_grid_description">Lawnchair에서 대화면을 채우기 위해 두 페이지를 쌍으로 묶습니다</string>
+    <string name="unfolded_grid_description">Huedini에서 대화면을 채우기 위해 두 페이지를 쌍으로 묶습니다</string>
     <string name="foldable_columns_error">접음 값은 펼침 값 이하여야 합니다. 필요한 경우 자동으로 조정됩니다.</string>
     <string name="hotseat_bottom_space_label">하단 패딩</string>
     <string name="page_indicator_height">페이지 표시기 높이</string>
@@ -729,7 +729,7 @@
     <string name="folder_animation_speed_default">기본</string>
     <string name="folder_animation_speed_fast">Fast</string>
     <!-- Quickstep settings -->
-    <string name="quickswitch_ignored_warning">Lawnchair가 최근 앱 화면 제공자로 설정되지 않아 설정이 무시됩니다</string>
+    <string name="quickswitch_ignored_warning">Huedini가 최근 앱 화면 제공자로 설정되지 않아 설정이 무시됩니다</string>
     <string name="quickstep_incompatible">호환되지 않는 시스템 통합</string>
     <string name="quickstep_incompatible_description">Quickstep으로 알려져 있는, 기기가 %1$s에서 제공하는 시스템 제스처가 설정되어 있지만, %1$s의 이 버전은 사용하고 계신 Android 버전과 호환되지 않습니다. 장치를 계속 사용하려면 %1$s 업데이트를 제거하거나 %1$s 시스템 제스처 공급자를 비활성화하십시오.</string>
     <string name="custom_translucent_background_alpha_label">Custom background opacity</string>
