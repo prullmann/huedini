@@ -16,7 +16,6 @@
 
 package com.android.launcher3.views;
 
-import static com.android.launcher3.LauncherState.ALL_APPS;
 import static com.android.launcher3.LauncherState.NORMAL;
 
 import android.content.Context;
@@ -77,7 +76,7 @@ public class AccessibilityActionsView extends View implements StateListener<Laun
         Launcher l = Launcher.getLauncher(getContext());
         if (action == R.string.all_apps_button_label) {
             l.getStatsLogManager().keyboardStateManager().setLaunchedFromA11y(true);
-            l.getStateManager().goToState(ALL_APPS);
+            l.onAllAppsRequested();
             return true;
         }
         for (OptionItem item : OptionsPopupView.getOptions(l)) {

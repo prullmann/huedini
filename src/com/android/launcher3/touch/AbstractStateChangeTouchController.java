@@ -455,7 +455,7 @@ public abstract class AbstractStateChangeTouchController
     }
 
     protected boolean shouldOpenAllApps(boolean isDragTowardPositive) {
-        return (isDragTowardPositive && !mIsTrackpadReverseScroll)
-                || (!isDragTowardPositive && mIsTrackpadReverseScroll);
+        // Huedini: there is no app drawer.
+        return false;
     }
 }

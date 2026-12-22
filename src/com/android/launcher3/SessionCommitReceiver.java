@@ -118,6 +118,6 @@ public class SessionCommitReceiver extends BroadcastReceiver {
                 return false;
             }
         }
-        return LauncherPrefs.getPrefs(context).getBoolean(ADD_ICON_PREFERENCE_KEY, true);
+        return LauncherPrefs.getPrefs(context).getBoolean(ADD_ICON_PREFERENCE_KEY, false);
     }
 }

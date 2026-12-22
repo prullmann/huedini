@@ -1658,12 +1658,11 @@ public class Launcher extends StatefulActivity<LauncherState>
             mOverlayManager.hideOverlay(isStarted());
             handleGestureContract(intent);
         } else if (Intent.ACTION_ALL_APPS.equals(intent.getAction())) {
-            showAllAppsFromIntent(alreadyOnHome);
+            onAllAppsRequested();
         } else if (INTENT_ACTION_ALL_APPS_TOGGLE.equals(intent.getAction())) {
-            toggleAllApps(alreadyOnHome, true);
+            onAllAppsRequested();
         } else if (Intent.ACTION_SHOW_WORK_APPS.equals(intent.getAction())) {
-            showAllAppsWithSelectedTabFromIntent(alreadyOnHome,
-                    ActivityAllAppsContainerView.AdapterHolder.WORK);
+            onAllAppsRequested();
         }
 
         TraceHelper.INSTANCE.endSection();
@@ -1682,7 +1681,11 @@ public class Launcher extends StatefulActivity<LauncherState>
      * @param focusSearch Indicates whether to make All Apps keyboard ready for search.
      */
     public void toggleAllApps(boolean focusSearch) {
-        toggleAllApps(/* alreadyOnHome= */ true, focusSearch);
+        onAllAppsRequested();
+    }
+
+    /** Huedini: there is no app drawer, so whatever asks for it gets the smart dock's letters. */
+    public void onAllAppsRequested() {
     }
 
     private void toggleAllApps(boolean alreadyOnHome, boolean focusSearch) {

@@ -195,7 +195,7 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
 
     private boolean mLayoutHorizontal;
     private final boolean mIsRtl;
-    private final int mIconSize;
+    private int mIconSize;
 
     @ViewDebug.ExportedProperty(category = "launcher")
     private boolean mHideBadge = false;
@@ -340,6 +340,11 @@ public class BubbleTextView extends TextView implements ItemInfoUpdateReceiver,
         // Disable marques when not focused to that, so that updating text does not cause relayout.
         setEllipsize(focused ? TruncateAt.MARQUEE : TruncateAt.END);
         super.onFocusChanged(focused, direction, previouslyFocusedRect);
+    }
+
+    /** Huedini: sets the icon size for the next icon that is applied. */
+    public void setIconSizePx(int iconSizePx) {
+        mIconSize = iconSizePx;
     }
 
     public void setHideBadge(boolean hideBadge) {

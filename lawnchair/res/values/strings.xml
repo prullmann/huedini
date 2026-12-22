@@ -1114,4 +1114,49 @@
     <string name="lawnchair_action_failed">Failed to trigger action</string>
 
     <string name="please_wait">Please wait…</string>
+
+    <!-- Smart Dock -->
+    <string name="smart_dock_color_red">Red</string>
+    <string name="smart_dock_color_orange">Orange</string>
+    <string name="smart_dock_color_yellow">Yellow</string>
+    <string name="smart_dock_color_green">Green</string>
+    <string name="smart_dock_color_light_blue">Light blue</string>
+    <string name="smart_dock_color_dark_blue">Dark blue</string>
+    <string name="smart_dock_color_purple">Purple</string>
+    <string name="smart_dock_color_pink">Pink</string>
+    <string name="smart_dock_color_black">Black</string>
+    <string name="smart_dock_color_grey">Grey</string>
+    <string name="smart_dock_color_white">White</string>
+    <string name="smart_dock_color_multi">Multicolor</string>
+    <string name="smart_dock_kind_chat">Chat</string>
+    <string name="smart_dock_kind_social">Social</string>
+    <string name="smart_dock_kind_photo">Photo</string>
+    <string name="smart_dock_kind_video">Video</string>
+    <string name="smart_dock_kind_music">Music</string>
+    <string name="smart_dock_kind_games">Games</string>
+    <string name="smart_dock_kind_read">Read</string>
+    <string name="smart_dock_kind_learn">Learn</string>
+    <string name="smart_dock_kind_health">Health</string>
+    <string name="smart_dock_kind_travel">Travel</string>
+    <string name="smart_dock_kind_food">Food</string>
+    <string name="smart_dock_kind_shop">Shop</string>
+    <string name="smart_dock_kind_money">Money</string>
+    <string name="smart_dock_kind_home">Home</string>
+    <string name="smart_dock_kind_tools">Tools</string>
+    <string name="smart_dock_kind_work">Work</string>
+    <string name="smart_dock_letters">A–Z</string>
+    <string name="smart_dock_colors">Color</string>
+    <string name="smart_dock_categories">Category</string>
+    <string name="smart_dock_ask_letter">Pick a letter</string>
+    <string name="smart_dock_ask_color">Pick a color</string>
+    <string name="smart_dock_ask_category">Pick a category</string>
+    <string name="smart_dock_no_apps">No apps</string>
+    <plurals name="smart_dock_apps">
+        <item quantity="one">%d app</item>
+        <item quantity="other">%d apps</item>
+    </plurals>
+    <plurals name="smart_dock_rows">
+        <item quantity="one">%d row</item>
+        <item quantity="other">%d rows</item>
+    </plurals>
 </resources>
