@@ -89,6 +89,13 @@ class LawnchairShortcut {
             ) != null
         }
 
+        /** Keeps an app on the home screen, or lets the launch history decide again. */
+        val PIN = SystemShortcut.Factory { activity: LawnchairLauncher, itemInfo, originalView ->
+            val dock = activity.smartDock ?: return@Factory null
+            val app = itemInfo as? ModelAppInfo ?: return@Factory null
+            Pin(activity, app, originalView, dock.isPinned(app))
+        }
+
         val CUSTOMIZE =
             SystemShortcut.Factory { activity: LawnchairLauncher, itemInfo, originalView ->
                 val prefs2 = PreferenceManager2.getInstance(activity)
@@ -189,6 +196,24 @@ class LawnchairShortcut {
             }
 
             PauseApps(activity, itemInfo, originalView)
+        }
+    }
+
+    class Pin(
+        private val launcher: LawnchairLauncher,
+        private val app: ModelAppInfo,
+        originalView: View,
+        isPinned: Boolean,
+    ) : SystemShortcut<LawnchairLauncher>(
+        if (isPinned) R.drawable.ic_unpin else R.drawable.ic_pin,
+        if (isPinned) R.string.smart_dock_unpin else R.string.smart_dock_pin,
+        launcher,
+        app,
+        originalView,
+    ) {
+        override fun onClick(v: View) {
+            AbstractFloatingView.closeAllOpenViews(launcher)
+            launcher.smartDock?.togglePin(app)
         }
     }
 

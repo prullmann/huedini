@@ -69,7 +69,7 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
     StateManager.StateListener<LauncherState>,
     ViewTreeObserver.OnGlobalLayoutListener {
 
-    private class Cell(val app: AppInfo, val isNew: Boolean, val x: Float, val y: Float, val w: Float, val h: Float, val size: Float)
+    private class Cell(val app: AppInfo, val badge: String?, val x: Float, val y: Float, val w: Float, val h: Float, val size: Float)
 
     private class Slot(val x: Float, val y: Float, val w: Float, val h: Float, val size: Float)
 
@@ -287,6 +287,13 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
         if (SystemClock.elapsedRealtime() - likelySince > LIKELY_FRESH_MS) updateLikelyApps()
     }
 
+    fun isPinned(app: AppInfo) = history.pinned.isPinned(app)
+
+    fun togglePin(app: AppInfo) {
+        history.pinned.toggle(app)
+        updateLikelyApps()
+    }
+
     private fun updateLikelyApps() {
         // A full rebuild that is still running brings the likely apps along.
         if (indexJob?.isActive == true || index.apps.isEmpty()) return
@@ -355,14 +362,21 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
                 listBottom = geometry.panelTop(mode) - if (mode == DockGeometry.CATEGORIES) 14f else 54f
                 scrollMax = maxOf(0f, ceil(section.apps.size / COLUMNS.toFloat()) * PITCH - (listBottom - listTop))
                 val finger = geometry.itemX(mode, selected, sections(mode).size)
-                grid(section.apps.size, listBottom, finger).mapIndexed { i, s -> Cell(section.apps[i], false, s.x, s.y, s.w, s.h, s.size) }
+                grid(section.apps.size, listBottom, finger).mapIndexed { i, s -> Cell(section.apps[i], null, s.x, s.y, s.w, s.h, s.size) }
             }
         } else {
             fittingRows = rowsThatFit()
             val rows = min(rowsWanted, fittingRows)
             val apps = index.likely.take(rows * COLUMNS)
             cells = grid(apps.size, geometry.homeBottom, null).mapIndexed { i, s ->
-                Cell(apps[i].app, apps[i].isNew, s.x, s.y, s.w, s.h, s.size)
+                val badge = if (apps[i].isPinned) {
+                    Glyphs.PIN
+                } else if (apps[i].isNew) {
+                    Glyphs.STAR
+                } else {
+                    null
+                }
+                Cell(apps[i].app, badge, s.x, s.y, s.w, s.h, s.size)
             }
             lineY = geometry.homeBottom - rows * PITCH - 14f
         }
@@ -651,11 +665,15 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
 
     private fun drawBadge(canvas: Canvas, cell: Cell, x: Float, y: Float, alpha: Int) {
         val dot = launcher.getDotInfoForItem(cell.app)
-        if (!cell.isNew && dot == null) return
-        fill.color = if (cell.isNew) 0xFFFFD54A.toInt() else 0xFFE5484D.toInt()
+        if (cell.badge == null && dot == null) return
+        fill.color = when (cell.badge) {
+            Glyphs.STAR -> 0xFFFFD54A.toInt()
+            Glyphs.PIN -> 0xFFC5CEE9.toInt()
+            else -> 0xFFE5484D.toInt()
+        }
         fill.alpha = alpha
-        canvas.drawCircle(x, y, if (cell.isNew) 10.5f else 6f, fill)
-        if (cell.isNew) drawGlyph(canvas, Glyphs.STAR, x, y, 14f, 0xFF1B2547.toInt())
+        canvas.drawCircle(x, y, if (cell.badge != null) 10.5f else 6f, fill)
+        cell.badge?.let { drawGlyph(canvas, it, x, y, 14f, 0xFF1B2547.toInt()) }
     }
 
     private fun iconOf(app: AppInfo) = icons.getOrPut(app) { app.newIcon(launcher) }
