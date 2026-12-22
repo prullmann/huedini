@@ -298,8 +298,8 @@ class DockGeometry {
     var buttonTop = 0f
         private set
     val panelBottom get() = buttonTop - 10f
-    val googleTop get() = panelBottom - BUTTON_HEIGHT
-    val homeBottom get() = googleTop - 10f
+    val googleTop get() = buttonTop + BUTTON_HEIGHT + 10f
+    val homeBottom get() = panelBottom
 
     private var columns = 5
     private var rows = 2
@@ -308,7 +308,7 @@ class DockGeometry {
         this.width = width
         this.height = height
         top = insetTop
-        buttonTop = height - insetBottom - BOTTOM_GAP - BUTTON_HEIGHT
+        buttonTop = height - insetBottom - RESERVED_DP + 10f
     }
 
     fun setCategoryCount(count: Int) {

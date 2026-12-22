@@ -61,6 +61,8 @@ object IconColors {
         // Between green, teal and blue, people disagree. The average hue there tells how close the call is.
         var coolHue = 0f
         var cool = 0
+        // How many black and grey pixels there are of each brightness.
+        val shades = IntArray(10)
         for (pixel in pixels) {
             if (Color.alpha(pixel) < 160) continue
             opaque++
@@ -70,6 +72,7 @@ object IconColors {
                 white++
                 continue
             }
+            if (bucket == HueBucket.BLACK || bucket == HueBucket.GREY) shades[(hsv[2] * 10).toInt().coerceAtMost(9)]++
             if (bucket == HueBucket.RED && hsv[2] > 0.85f && hsv[1] < 0.72f) lightRed++ else counts[bucket.ordinal]++
             if (bucket == HueBucket.GREEN || bucket == HueBucket.TEAL || bucket == HueBucket.BLUE) {
                 coolHue += hsv[0]
@@ -93,11 +96,17 @@ object IconColors {
         }
 
         val (hue, secondHue) = hues.sortedByDescending(::share)
-        val neutral = if (share(HueBucket.BLACK) >= 0.5f * share(HueBucket.GREY)) HueBucket.BLACK else HueBucket.GREY
-        val neutralShare = share(neutral)
+        // The soft edges of a black logo on white are grey too, but evenly spread. Real grey is mostly of one brightness.
+        val neutrals = shades.sum()
+        val spread = (0 until 9).maxOf { shades[it] + shades[it + 1] } < 0.4f * neutrals
+        val isBlack = share(HueBucket.BLACK) >= 0.8f * share(HueBucket.GREY) || (spread && shades.take(3).sum() > 0.2f * neutrals)
+        val neutral = if (isBlack) HueBucket.BLACK else HueBucket.GREY
+        val neutralShare = if (spread) neutrals / rest else share(neutral)
         val result = LinkedHashSet<HueBucket>()
+        // On black, even a small logo is what people remember.
+        val enough = if (neutral == HueBucket.BLACK) 0.05f else 0.1f
         if (colored < 0.25f || (neutralShare > 0.55f && neutralShare > share(hue))) result += neutral
-        if (colored >= 0.25f) {
+        if (colored >= enough) {
             result += hue
             // Between neighbouring cool colors, only the average below decides.
             val neighbours = setOf(hue, secondHue).let { it == setOf(HueBucket.GREEN, HueBucket.TEAL) || it == setOf(HueBucket.TEAL, HueBucket.BLUE) }
@@ -118,7 +127,8 @@ object IconColors {
     private fun bucketOf(hue: Float, saturation: Float, value: Float): HueBucket? {
         val chroma = saturation * value
         return when {
-            value < 0.22f || (value < 0.36f && chroma < 0.13f) -> HueBucket.BLACK
+            value < 0.18f || (value < 0.22f && saturation > 0.25f) -> HueBucket.BLACK
+            value < 0.36f && chroma < 0.13f -> HueBucket.GREY
             chroma < 0.1f || saturation < 0.12f -> if (value > 0.86f) null else HueBucket.GREY
             saturation < 0.22f && value < 0.8f -> HueBucket.GREY
             hue < 14f || hue >= 342f -> HueBucket.RED

@@ -56,7 +56,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Home screen dock: likely apps, the Google bar, and three buttons to find an app by letter, color or category.
+ * Home screen dock: likely apps, three buttons to find an app by letter, color or category, and the Google bar.
  *
  * One finger can go from a button, over a letter, color or category, to an app without lifting. Everything is drawn on
  * one canvas, so that sliding over the letters never has to inflate or lay out views.
@@ -282,7 +282,7 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
         updateLikelyApps()
     }
 
-    /** Called when the launcher is back. What is likely depends on the time of day, so look again after a while. */
+    /** Called when the launcher is back. Other apps may have been used since, and the time of day counts too. */
     fun onShown() {
         if (SystemClock.elapsedRealtime() - likelySince > LIKELY_FRESH_MS) updateLikelyApps()
     }
@@ -469,7 +469,7 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
         canvas.withSave {
             scale(dp, dp)
             if (isOpen) drawTitle(this, open)
-            if (open < 1f) drawGoogleBar(this, 1f - open)
+            drawGoogleBar(this)
             drawDockBackground(this)
             if (drawnMode != HOME) blob.draw(this, geometry, drawnMode, sections(drawnMode), selected)
             drawDockLabels(this)
@@ -511,20 +511,15 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
         canvas.drawText(resources.getQuantityString(R.plurals.smart_dock_apps, section.apps.size, section.apps.size), 25f, baseline + 24f, text)
     }
 
-    private fun drawGoogleBar(canvas: Canvas, visible: Float) {
-        val alpha = (255 * visible).toInt()
+    private fun drawGoogleBar(canvas: Canvas) {
         val top = geometry.googleTop
         val middle = top + DockGeometry.BUTTON_HEIGHT / 2
-        canvas.withSave {
-            scale(0.92f + 0.08f * visible, 0.7f + 0.3f * visible, geometry.width / 2, middle)
-            fill.color = Color.WHITE
-            fill.alpha = alpha
-            rect.set(12f, top, geometry.width - 12f, top + DockGeometry.BUTTON_HEIGHT)
-            drawRoundRect(rect, 25f, 25f, fill)
-            drawIcon(this, googleLogo, 40f, middle, 24f, alpha)
-            drawIcon(this, googleMic, geometry.width - 78f, middle, 24f, alpha)
-            drawIcon(this, googleLens, geometry.width - 38f, middle, 24f, alpha)
-        }
+        fill.color = Color.WHITE
+        rect.set(12f, top, geometry.width - 12f, top + DockGeometry.BUTTON_HEIGHT)
+        canvas.drawRoundRect(rect, 25f, 25f, fill)
+        drawIcon(canvas, googleLogo, 40f, middle, 24f, 255)
+        drawIcon(canvas, googleMic, geometry.width - 78f, middle, 24f, 255)
+        drawIcon(canvas, googleLens, geometry.width - 38f, middle, 24f, 255)
     }
 
     private fun drawIcon(canvas: Canvas, icon: Drawable?, x: Float, y: Float, size: Float, alpha: Int) {
@@ -939,6 +934,10 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
 
     private fun onDown(x: Float, y: Float): Boolean {
         touch = null
+        if (y >= geometry.googleTop - 5f) {
+            touch = Touch(x, y, From.GOOGLE)
+            return true
+        }
         if (y >= geometry.buttonTop - 5f) {
             val button = buttonAt(x) ?: return false
             touch = Touch(x, y, From.DOCK)
@@ -951,7 +950,6 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
         if (!isOpen) {
             val firstPage = (launcher.workspace?.scrollX ?: 0) == 0
             touch = when {
-                y in geometry.googleTop - 4f..geometry.panelBottom + 4f -> Touch(x, y, From.GOOGLE)
                 !firstPage -> return false
                 y > lineY - 22f && y < lineY + 12f && abs(x - geometry.width / 2) < 70f -> Touch(x, y, From.LINE)
                 cellAt(x, y) >= 0 -> Touch(x, y, From.APP)
@@ -1283,7 +1281,7 @@ class SmartDockView(private val launcher: LawnchairLauncher) :
         /** How long the finger has to rest to hold a category, and how long the hold lasts after moving off. */
         private const val REST_MS = 130L
         private const val HOLD_MS = 600L
-        private const val LIKELY_FRESH_MS = 20 * 60 * 1000L
+        private const val LIKELY_FRESH_MS = 60 * 1000L
 
         private val ASK = intArrayOf(R.string.smart_dock_ask_letter, R.string.smart_dock_ask_color, R.string.smart_dock_ask_category)
         private val WHEEL = intArrayOf(0xFF34A853.toInt(), 0xFFFBBC04.toInt(), 0xFFEA4335.toInt(), 0xFF4285F4.toInt())

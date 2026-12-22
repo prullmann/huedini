@@ -30,6 +30,7 @@ class SmartDockIndex(
 ) {
     /** Looks at the launch history again: which apps are likely now, and which are used most. */
     fun ranked(context: Context, history: LaunchHistory): SmartDockIndex {
+        history.update(context, apps)
         val usage = history.usage()
         return SmartDockIndex(
             apps = apps,
