@@ -6,6 +6,21 @@ Huedini Launcher is an independent fork of [Lawnchair](https://github.com/Lawnch
 
 Status: early development, no release yet.
 
+## Screenshots
+
+| Likely next | By letter | By color | By category |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/assets/screenshots/home.webp" width="200" alt="Home screen with three rows of apps, two of them marked as new, above the home, A–Z, Color and Category buttons"> | <img src="docs/assets/screenshots/letter.webp" width="200" alt="The letter C with 11 apps, including Google Calendar and Pocket Casts"> | <img src="docs/assets/screenshots/color.webp" width="200" alt="The color green with 8 apps such as WhatsApp, Spotify and Duolingo"> | <img src="docs/assets/screenshots/category.webp" width="200" alt="The category Music &amp; games with 8 apps"> |
+
+- **Likely next:** the home screen shows the apps you use most, those you tend to open around this time, and new ones (with a star).
+- **By letter:** an app is listed under every word of its name, so Google Calendar is also under C.
+- **By color:** apps are sorted by the main color of their icon. Colorful icons have a section of their own.
+- **By category:** apps are grouped on their own, with nothing to set up.
+
+Press a button, slide to a letter, color or category, then on to the app, and let go to open it. It works in one move or with single taps.
+
+<sub>Taken from a test build with sample apps. App names and logos belong to their owners, who are not connected to Huedini.</sub>
+
 ## Build
 
 ```
